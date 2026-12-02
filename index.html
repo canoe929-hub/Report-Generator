@@ -1,0 +1,1045 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Income/Expense Ratio × Appraisal Calculator</title><style>
+:root{--bg:#f3f5f8;--c:#fff;--t:#1d2733;--m:#69758a;--l:#dde3ea;--p:#1f5fbf;--pb:#e7f0fd;--ok:#127a4a;--okb:#e0f4ea;--w:#9a5a00;--wb:#fff0d6;--d:#b3261e;--db:#fde7e5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161c;--c:#1a222b;--t:#e6ebf0;--m:#98a4b1;--l:#2d3944;--p:#6aa5ff;--pb:#1d2d45;--ok:#4cc38a;--okb:#16342a;--w:#f0b35a;--wb:#3a2d14;--d:#ff8a80;--db:#3d1d1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161c;--c:#1a222b;--t:#e6ebf0;--m:#98a4b1;--l:#2d3944;--p:#6aa5ff;--pb:#1d2d45;--ok:#4cc38a;--okb:#16342a;--w:#f0b35a;--wb:#3a2d14;--d:#ff8a80;--db:#3d1d1b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:14px/1.45 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--c);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--c);border-bottom:1px solid var(--l);padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+h1{font-size:16px;margin:0}nav{display:flex;gap:6px;flex-wrap:wrap}.act{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;border:1px solid var(--l);background:var(--c);color:var(--t);border-radius:8px;padding:6px 11px;cursor:pointer}
+nav button.on{background:var(--p);color:#fff;border-color:var(--p);font-weight:600}.arm{background:var(--db);color:var(--d);border-color:var(--d)}
+main{padding:12px 14px;max-width:1500px;margin:auto;display:grid;gap:12px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px 14px}
+h2{font-size:15px;margin:0 0 6px}h2 small{color:var(--m);font-weight:400;font-size:12px;margin-left:6px}h3{font-size:13px;margin:10px 0 2px;color:var(--p)}h4{margin:6px 0 0;font-size:13px}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px 14px}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0;color:var(--m);font-size:13px}label>span{display:flex;align-items:center;gap:4px;width:58%}
+input,select,textarea{font:inherit;color:var(--t);background:var(--bg);border:1px solid var(--l);border-radius:6px;padding:5px 7px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--p);border-color:transparent}
+label>select{width:58%}label>textarea{width:100%}label:has(textarea){display:block}label.ck{justify-content:flex-start;color:var(--t)}label.ck input{width:auto}
+i{font-style:normal;color:var(--m);font-size:12px;white-space:nowrap}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.kpi div{background:var(--pb);border-radius:10px;padding:8px 10px}.kpi span{display:block;font-size:12px;color:var(--m)}.kpi b{font-size:18px}
+.grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(290px,1.1fr) minmax(280px,1fr);gap:12px;align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sum{text-align:right;margin-top:6px;padding-top:6px;border-top:1px dashed var(--l)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px 6px;border-bottom:1px solid var(--l);text-align:right}td:first-child,th:first-child{text-align:left;color:var(--m)}tr.tot td{font-weight:700;color:var(--p)}
+.evg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.ev{border:1px solid var(--l);border-radius:10px;padding:6px 10px}.ev.me{border-color:var(--p);background:var(--pb)}
+.res{font-size:12px;color:var(--ok);margin-top:4px}.res2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0}.res2 div{border:1px solid var(--l);border-radius:10px;padding:8px 10px}.res2 span{display:block;font-size:12px;color:var(--m)}.res2 b{font-size:16px}
+.w{padding:7px 12px;border-radius:8px;margin-bottom:6px;font-size:13px}.w.d{background:var(--db);color:var(--d)}.w.w{background:var(--wb);color:var(--w)}.w.ok{background:var(--okb);color:var(--ok)}
+.tb{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.tb button{padding:3px 8px;font-size:12px}.tb button.on{background:var(--pb);border-color:var(--p);color:var(--p)}
+.note{color:var(--m);font-size:12px}.ov{overflow-x:auto}.ov th button{font-weight:600}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}}
+@media print{header .act,nav,.noprint{display:none!important}body{background:#fff}.grid{grid-template-columns:1fr 1fr}}
+
+.hs{font-size:13px;background:var(--pb);border-radius:8px;padding:4px 10px}.hs b{font-size:15px}.hs:empty{display:none}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}@media(max-width:1000px){.dual{grid-template-columns:1fr}}
+input[type=range]{padding:0;border:0;background:none;height:34px;accent-color:var(--p)}
+.bw{position:relative;padding-top:16px}.bar{position:relative;height:26px;border-radius:6px;overflow:hidden;background:var(--l)}.bar.t{height:38px}
+.z{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;overflow:hidden;white-space:nowrap;font-size:11px;color:#fff;border-right:1px solid var(--c)}
+.z0{background:#0f4c5c}.z1{background:#2a6f7f}.z2{background:#4b8f9d}.z3{background:#6fa9b5;color:#06232b}.z4{background:#94c0c9;color:#06232b}.zx{background:#8a8f92}.gr{background:var(--ok)}.rd{background:var(--d)}
+.mk{position:absolute;top:12px;bottom:-2px;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1.5px #111;border-radius:2px}
+.ex{position:absolute;top:0;transform:translateX(-50%);font-size:11px;color:var(--w);white-space:nowrap}
+.tk{display:flex;justify-content:space-between;font-size:11px;color:var(--m);margin:3px 0 8px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--l);font-size:13px}.ln b{text-align:right}.ln .p{color:var(--ok)}.ln .x{color:var(--d)}
+
+.cmp th,.cmp td{white-space:nowrap}.cmp td:last-child,.cmp th:last-child{background:var(--pb)}.cmp td.av{color:var(--m)}.cmp tr.kr td{font-weight:700}.cmp tr.df td{font-size:12px}
+.dg{color:var(--ok)}.dw{color:var(--w);font-weight:700}
+.cb{fill:var(--m)}.cb.me{fill:var(--p)}.cb.ok{fill:var(--ok)}.cb.in{fill:var(--p)}.cb.out{fill:var(--w)}.cb.cap{fill:var(--okb);stroke:var(--ok)}.cx{fill:var(--m);font-size:11px}.cv{fill:var(--t);font-size:12px;font-weight:600}.chc{border:1px solid var(--l);border-radius:10px;padding:8px 10px;margin:10px 0}.chc h4{margin:0 0 4px}.chc small{color:var(--m);font-weight:400;margin-left:6px}.chc p{margin:6px 0 0;font-size:12px;color:var(--m)}
+.sband{fill:var(--okb)}.savg{stroke:var(--w);stroke-dasharray:4 3;stroke-width:1.5}.sg{stroke:var(--l)}.st{fill:var(--t);font-size:12px}.sdt{fill:var(--m)}.sme{fill:var(--p)}.sb2{font-weight:700}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}@media(max-width:1000px){.chs{grid-template-columns:1fr}}.chs>div{border:1px solid var(--l);border-radius:10px;padding:8px 10px}.chs h4{margin:0 0 4px}
+details summary{cursor:pointer;color:var(--m);margin:8px 0}
+.rels{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.rels h4{margin:0 0 4px}.lib{margin-top:8px}.lib .it{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--l);padding:5px 0;font-size:13px}.lib .it span{flex:1;min-width:200px}.lib .it small{color:var(--m)}
+.fr{display:none;width:100%;border:0;background:var(--bg)}
+</style></head><body>
+<header><h1>Income/Expense Ratio × Appraisal Calculator</h1><div id="hs" class="hs"></div><nav id="tabs" class="noexp"></nav><div class="act noexp"><button id="clr" data-act="clr">清空此案</button></div></header>
+<main id="app"></main><iframe id="f1" class="fr" title="Appraisal"></iframe><iframe id="f2" class="fr" title="Credit"></iframe>
+<script type="text/plain" id="tpl1"><!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Appraisal Report Generator</title>
+<style>::placeholder{color:#a9b1ba;opacity:1}.dc{display:flex;gap:6px;align-items:center;margin-top:2px}.dc select{width:auto;flex:1;margin-top:0}.dc select:has(option:checked[value=""]){color:#a9b1ba}
+
+:root{--bg:#f3f5f4;--card:#fff;--ink:#1c2a2e;--mute:#5b6b6f;--line:#d5dcdb;--acc:#0f5c5c;--accbg:#e3f0ee;--warn:#9a4a00;--warnbg:#fff1e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121819;--card:#1b2426;--ink:#e6eeee;--mute:#9db0b2;--line:#324042;--acc:#6cc3bb;--accbg:#1d3533;--warn:#ffb866;--warnbg:#3a2a14}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header{padding:16px 16px 4px;max-width:1280px;margin:auto}
+h1{font-size:20px;margin:0}
+header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1280px;margin:auto;padding:12px 16px 40px}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}.out{position:sticky;top:12px}}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 10px;color:var(--acc)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.w{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--mute)}
+input,select,textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-top:2px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button{font:inherit;font-size:14px;border:1px solid var(--acc);background:var(--acc);color:var(--card);border-radius:6px;padding:7px 12px;cursor:pointer}
+button.s{background:transparent;color:var(--acc)}
+.comp{border:1px solid var(--line);border-radius:6px;padding:10px;margin-bottom:10px;background:var(--bg)}
+.comp input,.comp select{background:var(--card)}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.u{font-weight:600;color:var(--acc)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0;font-size:14px}
+.stats b{color:var(--acc)}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:13px}
+.warn:empty{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:3px;text-align:left;font-weight:400;color:var(--mute)}
+td input{margin:0}
+#rep{white-space:pre-wrap;line-height:1.85;font-size:14.5px}
+.bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--mute);margin:6px 0 0}
+.lk{font-size:14px;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:7px 12px;text-decoration:none}
+.adv summary,.comp summary{cursor:pointer}.adv summary{color:var(--acc);margin:12px 0 8px}.comp summary.ch{margin:0}.oth{margin-top:4px}.zc{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:4px}.ck{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--ink)}.ck input{width:auto;margin:0}details.comp[open] summary{margin-bottom:8px}
+.kk{align-self:end;padding-bottom:6px}
+.cmp{overflow-x:auto}.cmp table{min-width:900px}.cmp th{color:var(--acc);font-weight:600;white-space:nowrap;padding:5px 6px;border-bottom:2px solid var(--line)}.cmp td{white-space:nowrap;color:var(--ink);padding:5px 6px;border-top:1px solid var(--line)}.cmp tr.me td{background:var(--accbg);font-weight:600}
+input.hl{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+.am{font-weight:800;color:var(--warn);background:var(--warnbg);border-radius:3px;padding:0 2px}
+</style>
+</head>
+<body>
+<header><h1>Appraisal Report Generator</h1><p>Enter data on the left and the report text updates live on the right. Press "Copy" (複製) and paste it into the system. Your data is saved automatically in this device's browser and kept until you press Clear.</p></header>
+<main>
+<div>
+<section><h2>1. 物件資料</h2><div class="g" id="s1"></div></section><section><h2>2. 周邊環境與評述</h2><div class="g" id="se"></div><div class="bar" style="margin:8px 0"><button class="s" onclick="copyEnv(1)" id="cpe1">複製周邊環境＋地址</button><button class="s" onclick="copyEnv(0)" id="cpe0">只複製周邊環境</button><span class="hint">上方欄位自動組成周邊環境句；複製的地址為未隱碼的完整地址</span></div><div class="g" style="margin-top:10px"><div class="w"><label>整體評述模板<select id="evsel"></select></label></div><div class="w"><label>整體評述(可直接修改)<textarea id="evtext" rows="4" placeholder="例：本案周邊交通往來便利，鄰近學區及各項教育資源，整體區位條件尚佳。"></textarea></label></div></div><details class="adv"><summary>新增 / 刪除自訂模板</summary><div class="g"><div class="w"><label>模板名稱<input id="evname" placeholder="例：模板三"></label></div></div><div class="bar" style="margin-top:8px"><button class="s" onclick="evAdd()">將上方評述存為模板</button><button class="s" onclick="evDel()">刪除所選自訂模板</button></div><div class="hint" id="evhint"></div></details><div class="g" id="se2" style="margin-top:10px"></div></section>
+<section><h2>3. 車位</h2><div class="g" id="sp"></div></section>
+<section><h2>4. 佐證資料</h2>
+<div class="g"><div class="w"><label>佐證說明（第一段話，可選填）<select id="cnsel"></select></label></div><div class="w"><label>佐證說明內容(選「自填」或直接修改)<input id="cnote" placeholder="選擇上方範本，或自行輸入"></label></div></div>
+<div id="comps" style="margin-top:10px"></div>
+<details class="adv"><summary>貼上佐證文字快速匯入(選用)</summary><label>貼上佐證文字(可一次貼多筆，自動拆成欄位)<textarea id="paste" rows="3" placeholder="例：(3)聯徵中心銀行鑑價資訊(M80、M81)：115/06鑑價資料，○○區○○路○○號物件，RC造15層電梯大樓之第8層，土地面積4.25坪，建物面積25.53坪(不含B3坡道平面車位6.15坪)，屋齡4.1年，勘估金額11,520仟元，扣除車位實價1,900仟元後…"></textarea></label><div class="bar"><button class="s" onclick="parseC()">解析並新增佐證</button><span class="hint" id="pmsg"></span></div></details><div class="bar"><button class="s" onclick="addC('real')">＋ 實價登錄</button><button class="s" onclick="addC('jp')">＋ 聯徵鑑價(M80、M81)</button></div>
+<div class="hint">每建坪價 = (總價 − 車位價) ÷ 建坪，自動計算；本案選「無車位」時，佐證不扣車位、不顯示車位資訊。區域可選高雄各區或自選；新增佐證會沿用上一筆的區域與路名，勾選「同社區」則自動帶入本案的區域與路名。</div>
+</section>
+<section><h2>5. 勘估單價</h2>
+<div class="stats" id="st"></div>
+<div class="g"><div><label>本案每建坪勘估單價(仟元)<input id="unit" type="number" step="1" placeholder="例：350"></label></div></div>
+<div class="stats" id="tot"></div></section>
+<section><h2>6. 貸款</h2><div class="g" id="s3"></div>
+<div class="g"><div class="w"><label>借款人名下房屋／貸款類型<select id="own"><option>名下無房購屋</option><option>名下有房購屋</option><option>增貸（非購屋貸款）</option></select></label></div><div id="elw"><label>增貸貸款種類<select id="eloan"><option>房屋輕鬆貸第一類</option><option>房屋輕鬆貸第二類</option><option>房屋輕鬆貸第三類</option><option>個人理財循環性房貸優惠專案－第一類</option><option>個人理財循環性房貸優惠專案－第二類</option><option>個人理財循環性房貸優惠專案－第三類</option></select></label></div><div id="pw"><label>前案餘欠<select id="pset"><option value="1">有前案餘欠</option><option value="0">無前案餘欠</option></select></label></div><div id="pcw"><label>前案案號(多筆以、分隔)<input id="pcase" placeholder="XXXXXXX、XXXXXXX"></label></div><div id="pbw"><label>前案貸款餘欠(仟元)<input id="pbal" type="number" step="1" placeholder="例：5000"></label></div><div><label>貸款方案<select id="plan"></select></label></div><div id="wgw"><label>借款人年薪(築巢優利貸)<select id="wage"><option>≥50萬元</option><option>＜50萬元</option></select></label></div><div><label>借款人收支比(%)<input id="ratio" type="number" step="1" placeholder="例：190"></label></div><div id="bsw"><label>依核貸成數規定基準成數(成)<input id="bs" type="number" step="0.5"></label></div></div><details class="adv" open><summary>收支比對應最高核貸成數(依上方選項，目前級距標示)</summary><table id="lt"></table></details>
+<details class="adv"><summary>成數規則與第五段句型(進階，一般不用改)</summary><p class="hint">基準成數＝「依核貸成數規定」之成數(%)，築巢優利貸請勾選</p>
+<table><thead><tr><th>方案</th><th>方案全名(報告用)</th><th>築巢優利貸</th><th>基準成數(%)</th></tr></thead><tbody id="rules"></tbody></table><label id="tpw" style="margin-top:8px">第五點句型(依所選方案，可修改；可用 {區域}{方案}{身分}{年薪}{收支}{核估}{基準}{成數})<textarea id="tp" rows="4"></textarea></label><label id="etw" style="margin-top:8px">增貸第五點句型(依上方「前案餘欠」選項，可修改；可用 {區域}{種類}{收支}{成數}{核估}{案號}{餘欠})<textarea id="etp" rows="5"></textarea></label></details><div class="stats" id="loan"></div></section>
+</div>
+<div class="out"><section><h2>勘估報告</h2><div class="warn" id="chk"></div>
+<div class="bar"><button onclick="copyR()" id="cp">複製</button><button class="s" onclick="clr()">清空所有欄位</button><button class="s" onclick="rst()">還原範例</button></div>
+<div id="rep"></div></section></div>
+</main>
+<div style="max-width:1280px;margin:0 auto;padding:0 16px 40px"><section><h2>比較表（僅供最後檢視，不列入報告）</h2><div class="cmp"><table id="cmp"></table></div><p class="hint">建坪價差＝(佐證建坪價 − 本案建坪價) ÷ 本案建坪價；本案屋齡依完工年月與今天推算。</p></section></div>
+<script>
+var KS=["鹽埕區","鼓山區","左營區","楠梓區","三民區","新興區","前金區","苓雅區","前鎮區","旗津區","小港區","鳳山區","林園區","大寮區","大樹區","大社區","仁武區","鳥松區","岡山區","橋頭區","燕巢區","田寮區","阿蓮區","路竹區","湖內區","茄萣區","永安區","彌陀區","梓官區","旗山區","美濃區","六龜區","甲仙區","杉林區","內門區","茂林區","桃源區","那瑪夏區"];
+var ET0="押品位處{區域}，借款人適用{種類}方案，{收支}，依本行核貸成數規定，最高核貸成數{成數}；核估放款值為{核估}仟元，尚足支應本案擔保需求，尚符合本行授信規定。",ET1="押品位處{區域}，借款人適用{種類}方案，{收支}，依本行核貸成數規定，最高核貸成數{成數}；核估放款值為{核估}仟元；扣除前案（{案號}）貸款餘欠{餘欠}仟元後，剩餘押值尚足支應本案擔保需求，尚符合本行授信規定。",ER1="押品位處{區域}，借款人「{種類}」，{收支}，依本行核貸成數規定，{成數}；核估放款值為{核估}仟元；扣除前案（{案號}）貸款餘欠{餘欠}仟元後，剩餘押值尚足支應本案擔保需求，尚符合本行規定。",ER0="押品位處{區域}，借款人「{種類}」，{收支}，依本行核貸成數規定，{成數}；核估放款值為{核估}仟元，尚足支應本案擔保需求，尚符合本行規定。",ET={"1":ET1,"0":ET0,"r1":ER1,"r0":ER0};
+var PKO=["坡道平面車位","坡道機械車位","坡道平面雙車位","坡道機械雙車位","雙車位"];var SA=[["addr","地址（填完整地址，報告中自動隱碼並標「（地址待修改）」）","高雄市○○區",1],["zoneT","使用分區","住宅區",0,["住宅區","商業區"]],["zoneN","細分(可複選)","第三種,第四種",1,"Z"],["builder","建商","○○建設有限公司"],["proj","建案","○○○"],["date","完工年月(民國)","115年1月",0,"D"],["struct","構造","鋼筋混凝土（RC）造",0,["鋼筋混凝土（RC）造","加強磚造（RB）"]],["bt","建物型態","電梯大樓",0,["電梯大樓","無電梯大樓"]],["floors","總樓層","15"],["floor","本案樓層","14"],["land","土地面積(坪)","5.44"],["area","建物面積(坪)","32.63"],];var SP=[["hasPk","本案有無車位","有車位",0,["有車位","無車位"]],["pkloc","車位位置","地下二層",0,["地下一層","地下二層","地下三層","地下四層","地下五層"]],["pkno","車位編號","○○"],["pkt","車位型式","坡道平面車位",0,PKO],["pa","車位持分坪","6.50"],["mc","本案機車位","無",0,["無","有"]],["mcloc","機車位位置","地上一層",0,["地上一層","地上二層","地下一層","地下二層","地下三層"]],["mcno","機車位編號","○○"],];var EVN="不套用評述",TP0=[{n:"模板一",t:"本案周邊交通往來便利，鄰近學區及各項教育資源，生活圈內商業及民生設施尚稱完善，足以滿足日常生活所需，整體區位條件尚佳。"},{n:"模板二",t:"本案周邊交通、學區及生活機能尚稱便利，鄰近道路交通網絡及相關民生設施，日常生活所需尚可獲得滿足，整體居住條件尚佳。"}],CT=[];
+var SEF=[["nroad","鄰近道路","○○路、○○路"],["nfw","國道系統／交流道","○○系統"],["nes","學區－國小","○○國小"],["nms","學區－國中","○○國中"],["nshop","附近採買","○○市場、○○量販店"]];var SE=[["env","周邊環境(由上方欄位自動組成，可直接修改)","押品周邊交通方面，鄰近○○路、○○路、國道○○系統，學區包含○○國小、○○國中，附近採買有○○",1,"T"]];var SE2=[["purpose","使用目的","購入後自用"],["nuis","嫌惡設施數","",0,0,"例：0"],["nuisNote","嫌惡設施評估","評估對本案債權保障尚無直接影響",1]];
+var S3=[["buy","購價(仟元，孰低法用)","",0,0,"例：15000"],["zn","押品區域","高雄市A區"]];var SQ=[["pkage","車位屋齡(年，增貸用)","15"],["pkr","折算理由(增貸用)","考量樓層及屋齡折舊後",0,["考量樓層及屋齡折舊後","考量屋齡折舊後","考量車位樓層後"]],["ref","車位參考行情（勾選下方佐證的「車位佐證」並填距離，自動帶入）","鄰近○○路地下一層（屋齡1年，距離700公尺）成交價2,150仟元",1],["thisPk","本案車位說明","平面車位地下二層成交價2,000仟元",1],["pv","車位勘估價(仟元)","2000"]];var S1=SA.concat(SP,SQ,SEF,SE,SE2);
+var RD={purpose:"購入後自用",nuisNote:"評估對本案債權保障尚無直接影響"};
+function dv(f){return(Array.isArray(f[4])||f[4]=="Z"||f[4]=="M")?f[2]:(RD[f[0]]||"")}
+function ph(f){var t=f[5]||((f[2]&&!Array.isArray(f[4])&&f[4]!="K"&&f[4]!="D")?"例："+f[2]:"");return String(t).replace(/"/g,"&quot;")}
+function dateCtl(f,at){var y=new Date().getFullYear()-1911,o='<option value="">年</option>',m='<option value="">月</option>',i;for(i=y+2;i>=y-40;i--)o+='<option value="'+i+'">'+i+'</option>';for(i=1;i<=12;i++)m+='<option value="'+i+'">'+i+'</option>';return '<div'+(f[3]?' class="w"':'')+'><label>'+f[1]+'</label><div class="dc" '+at+'><select class="dy">'+o+'</select><span>年</span><select class="dm">'+m+'</select><span>月</span></div></div>'}
+function dcGet(e){var y=e.querySelector(".dy").value,m=e.querySelector(".dm").value;return(y&&m)?y+"年"+m+"月":(y?y+"年":"")}
+function dcSet(e,v){var d=e.querySelector(".dy"),m=e.querySelector(".dm"),x=String(v==null?"":v).match(/(\d+)\s*年\s*(\d+)?/);if(!x){d.value="";m.value="";return}if(!d.querySelector('option[value="'+x[1]+'"]')){var op=document.createElement("option");op.value=op.text=x[1];d.appendChild(op)}d.value=x[1];m.value=x[2]||""}
+
+var YML=ymList();var CF=[["ym","年月","115/7",0,YML],["dist","區域","仁武區",0,KS],["addr","路名/門牌(不含區)","○○路○○號"],["same","同社區(自動帶入本案區域及路名)","",0,"K"],["st","構造","RC造",0,["RC造","RB造"]],["tf","總樓層","15"],["bt","型態","電梯大樓",0,["電梯大樓","無電梯大樓"]],["fl","所在樓層","14"],["land","土地坪","7.07"],["area","建物坪(不含車位)","43.6"],["pkf","車位樓層(可複選)","B1",0,"M"],["pkt","車位型式","坡道平面車位",0,PKO],["pa","車位坪","8.22"],["age","屋齡(年)","3"],["total","總價/勘估金額(仟元)","17000"],["pp","車位價(仟元)","2150"],["pkref","加註（車位參考鄰近地區實價登錄價格）","",0,"K"],["pkev","車位佐證（勾選後自動帶入「車位參考行情」）","",0,"K"],["dm","距離本案(公尺，車位佐證用)","",0,0,"例：1400"]];
+var EX=[["real","115/7","○○路○○號","15","14","7.07","43.6","B1","8.22","3","17000","2150"],["real","115/7","○○街○○號","14","13","3.32","24.82","B3","4.95","2","10050","1900"],["real","115/5","仁武區○○路○○號","15","8","3.71","21.7","B2","6.50","1","8500","2000"],["jp","115/5","○○路○○號12樓","15","12","3.82","24.49","","5.93","1","11110","2000"],["jp","115/6","○○路○○號9樓(範例)","15","9","3.60","23.8","","5.93","1","10300","2000"]].map(function(a){return{t:a[0],d:{ym:a[1],addr:a[2],st:"RC造",tf:a[3],bt:"電梯大樓",fl:a[4],land:a[5],area:a[6],pkf:a[7],pkt:"坡道平面車位",pa:a[8],age:a[9],total:a[10],pp:a[11]}}});EX[2].d.same=true;
+var DR=[{n:"築巢",f:"108～116年築巢優利貸",c:1,b:80,tp:"押品位處{區域}，{身分}，借款人年薪{年薪}，符合「{方案}」適用資格，經查借款人收支比{收支}，爰{核估}，尚符合本行規定。"},{n:"青安",f:"青年安心成家貸款3.0方案",c:0,b:80,tp:"押品位處{區域}，{身分}，借款人適用「{方案}」，經查借款人收支比{收支}，爰{核估}，尚符合本行規定。"},{n:"青安-新婚",f:"青年安心成家貸款3.0方案（新婚家庭）",c:0,b:80,tp:"押品位處{區域}，{身分}，借款人適用「{方案}」，經查借款人收支比{收支}，爰{核估}，尚符合本行規定。"},{n:"青安-育兒",f:"青年安心成家貸款3.0方案（育兒家庭）",c:0,b:80,tp:"押品位處{區域}，{身分}，借款人適用「{方案}」，經查借款人收支比{收支}，爰{核估}，尚符合本行規定。"},{n:"一般房貸",f:"一般房貸",c:0,b:80,tp:"押品位處{區域}，{身分}，經查借款人收支比{收支}，爰{核估}，尚符合本行規定。"}];var RULES=JSON.parse(JSON.stringify(DR));
+var C=[],V={},KEY="appraisal-v2",NP=false,NOSAVE=false,AM="（地址待修改）";
+function toDist(a){a=String(a||"").trim();var m=a.match(/^([一-龥]{2,3}[市縣](?:[一-龥]{1,3}區|[一-龥]{1,3}?[鄉鎮市]))/);return m?m[1]:a}
+
+var OWN=["名下無房購屋","名下有房購屋","增貸（非購屋貸款）"],OWT=["借款人名下無自用住宅，本案屬購置自用住宅貸款","借款人名下已有自用住宅，本案非屬無自用住宅者購置自用住宅貸款","借款人名下已有自用住宅，本案屬增貸（非購屋貸款）"];
+function lcalc(g,c,low,bs,x){var th=g?[200,180,160,140]:[180,160,140,120],cut=[0,.5,1,1.5,2],fx=g?[8,7.5,7,6.5,6]:[8.5,7.5,7,6.5,6],rows=[],i,k=-1;
+for(i=0;i<5;i++){var lab=i==0?"X≥"+th[0]+"%":i==4?"X＜"+th[3]+"%":th[i]+"%≤X＜"+th[i-1]+"%",d=i==0?"達"+th[0]+"%以上":i==4?"未達"+th[3]+"%":th[i]+"%以上未達"+th[i-1]+"%",p,det="";
+if(c&&(!low||(!g&&i==0))){p=fx[i]}else{p=bs-cut[i];det="依核貸成數規定"+(c?"(分區一覽表)":"")+bs+"成"+(cut[i]?"減"+cut[i]+"成":"")}
+rows.push({lab:lab,d:d,p:p,det:det})}
+if(isFinite(x)){for(i=0;i<5;i++){if(i==4||x>=th[i]){k=i;break}}}
+return{rows:rows,k:k,pct:k<0?NaN:rows[k].p,r:k<0?null:rows[k]}}
+function syncBs(){var r=RULES[$("plan").value];if(r)$("bs").value=(r.b!=null?r.b:80)/10}
+function $(i){return document.getElementById(i)}
+function fmt(n){return isFinite(n)?Math.round(n).toLocaleString("en-US"):"—"}
+function num(x){var n=parseFloat(String(x).replace(/,/g,""));return isNaN(n)?NaN:n}
+function unitOf(c){return (num(c.total)-(NP?0:(num(c.pp)||0)))/num(c.area)}
+var OTH="自選(自行輸入)";var ZL="";
+function zList(t){var n=t=="商業區"?4:5,a=[],c="一二三四五";for(var i=0;i<n;i++){a.push("第"+c[i]+"種");a.push("第"+c[i]+"之一種");a.push("第"+c[i]+"之二種")}return a}
+function zHtml(t,sel){return zList(t).map(function(z){return '<label class="ck"><input type="checkbox" value="'+z+'"'+(sel.indexOf(z)>=0?' checked':'')+'> '+z+'</label>'}).join("")}
+function drawZ(t,sel){var e=$("zoneN");if(!e)return;if(!sel)sel=g("zoneN").split(",");e.innerHTML=zHtml(t,sel);ZL=t}
+function ctl(f,at,val){var h;if(f[4]=="D")return dateCtl(f,at);if(f[4]=="Z")return '<div class="w"><label>'+f[1]+'</label><div class="zc" '+at+'>'+zHtml("住宅區",[])+'</div></div>';if(f[4]=="T")return '<div class="w"><label>'+f[1]+'<textarea '+at+' placeholder="'+ph(f)+'" rows="4"></textarea></label></div>';if(f[4]=="K")return '<div class="kk"><label class="ck"><input type="checkbox" '+at+(val?' checked':'')+'> '+f[1]+'</label></div>';if(f[4]=="M"){var cur=String(val||"").split(",");return '<div class="w"><label>'+f[1]+'</label><div class="zc" '+at+'>'+["B1","B2","B3","B4","B5","B6"].map(function(z){return '<label class="ck"><input type="checkbox" value="'+z+'"'+(cur.indexOf(z)>=0?' checked':'')+'> '+z+'</label>'}).join("")+'</div></div>'}if(f[4]){var inl=f[4].indexOf(val)>=0||val===""||val==null;h='<select '+at+'>'+f[4].concat([OTH]).map(function(o){return '<option'+((o==val||(o==OTH&&!inl))?' selected':'')+'>'+o+'</option>'}).join("")+'</select><input class="oth" placeholder="自行輸入" style="display:'+(inl?'none':'')+'" value="'+(inl?'':String(val).replace(/"/g,"&quot;"))+'">'}else h='<input '+at+' placeholder="'+ph(f)+'" value="'+String(val).replace(/"/g,"&quot;")+'">';return '<div'+(f[3]?' class="w"':'')+'><label>'+f[1]+h+'</label></div>'}
+function inputs(arr,box){$(box).innerHTML=arr.map(function(f){return ctl(f,'id="'+f[0]+'" data-f="1"',"")}).join("")}
+function fill(){S1.concat(S3).forEach(function(f){setF(f[0],V[f[0]]!=null?V[f[0]]:dv(f))})}
+function addC(t,d){var o={};CF.forEach(function(f){o[f[0]]=d?d[f[0]]:defC(f,t)});C.push({t:t,d:o,o:!d});drawC();run()}
+function delC(i){C.splice(i,1);drawC();run()}
+function drawC(){migC();var h="";C.forEach(function(c,i){h+='<details class="comp"'+(c.o===false?"":" open")+' ontoggle="C['+i+'].o=this.open"><summary class="ch"><b>'+(c.t=="real"?"實價登錄":"聯徵鑑價")+" #"+(i+1)+'</b><span class="u" id="cu'+i+'"></span><button class="s" onclick="event.preventDefault();delC('+i+')">刪除</button></summary><div class="g">'+CF.map(function(f){return ctl(f,'data-i="'+i+'" data-k="'+f[0]+'"',c.d[f[0]])}).join("")+"</div></details>"});$("comps").innerHTML=h;C.forEach(function(c,i){upU(i)})}
+function upU(i){var u=unitOf(C[i].d);var e=$("cu"+i);if(e)e.textContent=(C[i].d.same?"同社區":"")+cAddr(C[i].d)+"　每建坪 "+fmt(u)+" 仟元"}
+function drawR(){$("rules").innerHTML=RULES.map(function(r,i){return "<tr><td><input data-r="+i+" data-k='n' value='"+r.n+"'></td><td><input data-r="+i+" data-k='f' value='"+r.f+"'></td><td><input type=checkbox data-r="+i+" data-k='c'"+(r.c?" checked":"")+"></td><td><input type=number data-r="+i+" data-k='b' value='"+(r.b!=null?r.b:80)+"'></td></tr>"}).join("");var p=$("plan"),cur=p.value||V.plan;p.innerHTML=RULES.map(function(r,i){return '<option value="'+i+'">'+r.n+"</option>"}).join("");p.value=cur!=null&&RULES[cur]?cur:0;$("tp").value=RULES[p.value].tp||"";syncBs()}
+function g(id){var e=$(id);if(e.classList.contains("dc"))return dcGet(e);if(e.classList.contains("zc"))return[].filter.call(e.querySelectorAll("input"),function(c){return c.checked}).map(function(c){return c.value}).join(",");var v=e.value.trim();if(v==OTH){var o=e.nextElementSibling;return o?o.value.trim():""}return v}
+function run(){
+ $("addr").classList.toggle("hl",!/[路街道巷弄號]/.test(g("addr")));NP=g("hasPk")=="無車位";C.forEach(function(c,i){upU(i)});["pkf","pkt","pa","pp","pkref","pkev","dm"].forEach(function(k){[].forEach.call(document.querySelectorAll('[data-k="'+k+'"]'),function(e){(e.classList.contains("zc")?e.parentNode:e.closest("div")).style.display=NP?"none":""})});
+ var real=[],jp=[],us=[];
+ C.forEach(function(c){(c.t=="real"?real:jp).push(c);var u=unitOf(c.d);if(isFinite(u))us.push(u)});
+ var mn=Math.min.apply(null,us),mx=Math.max.apply(null,us),av=us.reduce(function(a,b){return a+b},0)/us.length;
+ var sd=us.slice().sort(function(a,b){return a-b}),md=sd.length?(sd.length%2?sd[(sd.length-1)/2]:(sd[sd.length/2-1]+sd[sd.length/2])/2):NaN;
+ $("st").innerHTML=us.length?"<span>最低 <b>"+fmt(mn)+"</b></span><span>最高 <b>"+fmt(mx)+"</b></span><span>平均 <b>"+fmt(av)+"</b></span><span>中位數 <b>"+fmt(md)+"</b></span><span>(仟元/建坪)</span><button class='s' onclick='setU("+Math.round(av)+")'>採平均</button><button class='s' onclick='setU("+Math.round(md)+")'>採中位數</button>":"尚無佐證資料";
+ var u=num($("unit").value),A=num($("area").value),np=g("hasPk")=="無車位",pv=np?0:num($("pv").value)||0;
+ var bld=u*A,T=bld+pv;["pkloc","pkno","pkt","pa","ref","thisPk","pv","pkage","pkr"].forEach(function(id){$(id).closest("div").style.display=np?"none":""});["mcloc","mcno"].forEach(function(id){$(id).closest("div").style.display=g("mc")=="有"?"":"none"});var zt=g("zoneT");if(zt!=ZL)drawZ(zt);$("zoneN").parentNode.style.display=(zt=="住宅區"||zt=="商業區")?"":"none";
+ $("tot").innerHTML=isFinite(T)?"<span>建物 "+fmt(bld)+"</span><span>＋ 車位 "+fmt(pv)+"</span><span>＝ 勘估總價 <b>"+fmt(T)+"</b> 仟元</span>":"";
+ drawCmp(T,u,pv,np);
+ var w=[];if(real.length<2)w.push("實價登錄佐證需至少2筆(目前"+real.length+"筆)");if(jp.length<1)w.push("聯徵鑑價佐證需至少1筆");
+ if(isFinite(u)&&us.length&&(u<mn||u>mx))w.push("本案單價 "+fmt(u)+" 超出佐證區間 "+fmt(mn)+"~"+fmt(mx)+"，請補充說明");
+ C.forEach(function(c,i){if(!/號/.test(c.d.addr||""))w.push("佐證#"+(i+1)+"地址尚未補上門牌號")});
+  $("chk").innerHTML=w.join("<br>");
+ var r=RULES[$("plan").value]||RULES[0],ratio=num($("ratio").value),own=$("own").value,oi=Math.max(0,OWN.indexOf(own)),isC=!!r.c,lowW=$("wage").value.charAt(0)=="＜",bs=(r.b!=null?r.b:80)/10,buy=num($("buy").value),loanOnly=oi==2,useBuy=!loanOnly&&isFinite(buy)&&buy<=T,base=(loanOnly||!isFinite(buy))?T:Math.min(buy,T),LR=lcalc(oi==0?0:1,isC,lowW,bs,ratio),pct=LR.pct*10,L=base*pct/100,cs=isFinite(pct)?pct/10:"—";
+ $("elw").style.display=loanOnly?"":"none";$("thisPk").closest("div").style.display=(np||loanOnly)?"none":"";$("pkage").closest("div").style.display=$("pkr").closest("div").style.display=(np||!loanOnly)?"none":"";var hs=$("pset").value=="1";$("pw").style.display=loanOnly?"":"none";$("pcw").style.display=$("pbw").style.display=(loanOnly&&hs)?"":"none";$("tpw").style.display=loanOnly?"none":"";$("etw").style.display=loanOnly?"":"none";$("purpose").closest("div").style.display=loanOnly?"none":"";$("wgw").style.display=isC?"":"none";$("bsw").style.display=(isC&&!lowW)?"none":"";
+ $("lt").innerHTML="<tr><th>收支比級距</th><th>最高核貸成數</th></tr>"+LR.rows.map(function(x,j){var cur=j==LR.k;return "<tr"+(cur?' style="background:var(--accbg);color:var(--ink);font-weight:600"':"")+"><td>"+(cur?"▶ ":"")+x.lab+"</td><td>"+x.p+" 成"+(x.det?"（"+x.det+"）":"")+"</td></tr>"}).join("");
+ if(!isFinite(ratio))$("chk").innerHTML+=($("chk").innerHTML?"<br>":"")+"請輸入借款人收支比";
+ $("loan").innerHTML=isFinite(L)?"<span>收支比級距：<b>"+LR.r.lab+"</b></span><span>最高核貸成數 <b>"+cs+"</b> 成</span><span>核估基準："+(useBuy?"購價":"時價")+" <b>"+fmt(base)+"</b></span><span>核估放款值 <b>"+fmt(L)+"</b> 仟元</span>":"";
+ var nu=g("nuis");
+ var env=g("env").replace(/[，、,;；。\s]+$/,""),evt=$("evtext").value.trim();
+ var PUR=loanOnly?"目前由借款人自住使用。":"借款人擬"+g("purpose")+"。";
+ var p1="本案押品位於"+addrTxt()+AM+"，土地使用分區屬"+zoneTxt()+"，係"+g("builder")+"「"+g("proj")+"」建案，"+(loanOnly?"於民國"+g("date")+"完工，為":"民國"+g("date")+"新建成")+g("struct")+g("floors")+"層"+g("bt")+(loanOnly?"之":"")+"第"+g("floor")+"層，土地"+(loanOnly?"持分":"")+"面積約"+g("land")+"坪，建物面積"+(loanOnly?"約":"")+g("area")+"坪"+(np?"":"（不含"+g("pkloc")+"#"+g("pkno")+g("pkt")+"持分面積"+g("pa")+"坪）")+(g("mc")=="有"?"，另附設"+g("mcloc")+"#"+g("mcno")+"機車位":"")+(env?"，"+env:"")+(evt?"，"+evt+(/[。.]$/.test(evt)?"":"。")+PUR:"，"+PUR)+(num(nu)>0?"(另據行內e-loan電子地圖報告表顯示押品周遭有"+nu+"處嫌惡設施，"+g("nuisNote")+"。)":"(另據行內e-loan電子地圖報告表顯示押品周遭無嫌惡設施。)");
+ function line(c,n){var d=c.d,pr=d.pkref?"（車位參考鄰近地區實價登錄價格）":"";var tail=c.t=="real"?"，總價"+fmt(num(d.total))+(NP?"仟元，每建坪成交價約":"仟元，扣除車位實價"+fmt(num(d.pp))+"仟元"+pr+"後，每建坪成交價約")+fmt(unitOf(d))+"仟元。":"，勘估金額"+fmt(num(d.total))+(NP?"仟元，每建坪勘估價約":"仟元，扣除車位實價"+fmt(num(d.pp))+"仟元"+pr+"後，每建坪勘估價約")+fmt(unitOf(d))+"仟元。";
+  return "("+n+")"+(c.t=="real"?"內政部不動產交易實價登錄：":"聯徵中心銀行鑑價資訊(M80、M81)：")+d.ym+(c.t=="real"?"成交資料，":"鑑價資料，")+(d.same?"同社區":"")+cAddr(d)+"物件，"+d.st+d.tf+"層"+d.bt+"之第"+d.fl+"層，土地面積"+d.land+"坪，建物面積"+d.area+"坪"+(NP?"":"(不含"+pkTxt(d.pkf)+d.pkt+d.pa+"坪)")+"，屋齡"+d.age+"年"+tail}
+ var n=0,p2="經查佐證資料如下：\n"+(g("cnote")?g("cnote")+"\n":"");
+ if(real.length){p2+="內政部不動產交易實價查詢服務網\n";real.forEach(function(c){p2+=line(c,++n)+"\n"})}
+ if(jp.length){p2+="聯徵中心銀行鑑價資訊(M80、M81)\n";jp.forEach(function(c){p2+=line(c,++n)+"\n"})}
+ var p3=loanOnly?"車位價格參考"+g("ref")+"，因本案為"+g("pkloc")+"車位屋齡"+g("pkage")+"年，"+g("pkr")+"，估算約"+fmt(pv)+"仟元。":"車位價格參考"+g("ref")+"，本案為"+g("thisPk")+"，綜合評估後以"+fmt(pv)+"仟元為勘估價格。";
+ var p4="經查鄰近地區相似物件，經概略比較分析，每建坪時價位於"+fmt(mn)+"~"+fmt(mx)+"仟元間，惟仍視立地條件、屋齡、使用效益及個案條件不同而有所差異，本案擬以建坪時價約"+fmt(u)+"仟元勘估，總勘估時價為"+fmt(T)+"仟元，尚屬合理。";
+ var RR=LR.r,bas=useBuy?"購價":"時價",rule="依個案收支比率對應最高核貸成數規定，最高核貸成數為"+cs+"成"+(RR&&RR.det?"（"+RR.det+"）":""),hc=loanOnly?"依時價之"+cs+"成核估放款值":"依購價時價孰低法之"+bas+cs+"成核估放款值";
+ var isQA=/青安|青年安心/.test(r.n+r.f),idt=(isQA&&oi==0)?"":OWT[oi]+(loanOnly?"，貸款種類為「"+$("eloan").value+"」":""),p5=(r.tp||"").split("{區域}").join(g("zn")).split("{方案}").join(r.f).split("{身分}").join(idt).split("{年薪}").join(lowW?"未達50萬元":"達50萬元以上").split("{收支}").join(RR?RR.d:"（請輸入收支比）").split("{規則}").join("").split("{核估}").join(hc).split("{基準}").join(bas).split("{成數}").join(cs).replace(/，{2,}/g,"，");
+ if(loanOnly){var rc9=$("eloan").value.indexOf("理財循環")>=0,k9=LR.k,r9=LR.r,bal9=num($("pbal").value),has9=$("pset").value=="1",cut9=(r9&&!isC)?Math.round((bs-r9.p)*10)/10:0,rt9=!r9?"（請輸入收支比）":(k9==0?"經查借款人收支比達200%以上":"惟借款人收支比未達200%，經檢核屬"+r9.d),sr9=cut9>0?"應自房地時價"+bs+"成減"+cut9+"成，以"+cs+"成核估":"為"+cs+"成，以"+cs+"成核估";
+  p5=(ET[etKey()]||"").split("{區域}").join(g("zn")).split("{種類}").join($("eloan").value).split("{收支}").join(rt9).split("{成數}").join(rc9?(cut9>0?"最高核貸成數為"+bs+"成，應減"+cut9+"成為"+cs+"成，本案依房地時價總額鑑價法"+cs+"成核估":"最高核貸成數為"+cs+"成，本案依房地時價總額鑑價法"+cs+"成核估"):sr9).split("{核估}").join(fmt(L)).split("{案號}").join($("pcase").value.trim().replace(/[,，、;；\s]+$/,"")||"請輸入前案案號").split("{餘欠}").join(isFinite(bal9)?fmt(bal9):"（請輸入餘欠）");
+  function addW(x){$("chk").innerHTML+=($("chk").innerHTML?"<br>":"")+x}
+  if(has9){if(!isFinite(bal9))addW("請輸入前案貸款餘欠");else if(isFinite(L)&&L-bal9<0)addW("核估放款值低於前案餘欠，剩餘押值不足");if(isFinite(L)&&isFinite(bal9))$("loan").innerHTML+="<span>前案餘欠 <b>"+fmt(bal9)+"</b></span><span>剩餘押值 <b>"+fmt(L-bal9)+"</b> 仟元</span>"}}
+ setRep([p1,p2.replace(/\n$/,""),np?"":p3,p4,p5].filter(Boolean).map(function(x,i){return "一二三四五"[i]+"、"+x}).join("\n\n").replace(/\(/g,"（").replace(/\)/g,"）"));
+ save()}
+var CN=["本案押品同一路段相同屋況之佐證資料甚少，故部分採用鄰近路段資料，仍具參考價值","本案押品同一路段相同屋況之佐證資料甚少，故部分採用逾六個月佐證資料，仍具參考價值","本案押品同一路段相同屋況之佐證資料甚少，故部分採用鄰近路段及逾六個月佐證資料，仍具參考價值"];
+function cnDraw(){$("cnsel").innerHTML=["1. 採用鄰近路段資料","2. 採用逾六個月佐證資料","3. 鄰近路段及逾六個月佐證資料","4. 自填"].map(function(t,i){return '<option value="'+i+'">'+t+'</option>'}).join("");cnSync()}
+function cnSync(){var i=CN.indexOf($("cnote").value.trim());$("cnsel").value=String(i>=0?i:3)}
+function cnPick(){var i=+$("cnsel").value;if(i<3)$("cnote").value=CN[i];else if(CN.indexOf($("cnote").value.trim())>=0){$("cnote").value="";$("cnote").focus()}run()}
+function etKey(){return($("eloan").value.indexOf("理財循環")>=0?"r":"")+$("pset").value}
+function sfx(s,x){return String(s||"").split(/[、,，\s]+/).filter(Boolean).map(function(v){return /(國小|國中|國中小|學校)$/.test(v)?v:v+x}).join("、")}
+function envGen(){var r=g("nroad").replace(/[，,;；\s]+/g,"、").replace(/^、+|、+$/g,""),f=g("nfw").trim(),es=sfx(g("nes"),"國小"),ms=sfx(g("nms"),"國中"),sh=g("nshop").trim(),a=[],t=[];if(f&&f.indexOf("國道")<0)f="國道"+f;if(r)t.push(r);if(f)t.push(f);if(t.length)a.push("押品周邊交通方面，鄰近"+t.join("、"));var sc=[es,ms].filter(Boolean).join("、");if(sc)a.push("學區包含"+sc);if(sh)a.push("附近採買有"+sh);$("env").value=a.join("，")}
+function copyEnv(w){var e=g("env").replace(/[，、,;；。\s]+$/,""),a=g("addr"),t=(w&&a?a+"\n":"")+e+"。",b=$(w?"cpe1":"cpe0");copyT(t,b,w?"複製周邊環境＋地址":"只複製周邊環境")}
+function pkFl(v){return String(v||"").split(",").filter(Boolean).map(function(b){var n="一二三四五六"[parseInt(b.slice(1))-1];return n?"地下"+n+"層":b}).join("、")}
+function distTxt(m){var n=num(m);if(!isFinite(n)||n<=0)return"";return n>=1000?(Math.round(n/100)/10)+"公里":Math.round(n)+"公尺"}
+function autoRef(){var c=null;C.forEach(function(x){if(!c&&x.d.pkev)c=x});if(!c||NP)return false;var d=c.d,lo=$("own").value==OWN[2],ds=distTxt(d.dm),a=String(d.addr||"").replace(/^高雄市/,"").replace(new RegExp("^("+KS.join("|")+")"),"")||"○○路",inn=[];if(String(d.age||"").trim())inn.push("屋齡"+d.age+"年");if(ds)inn.push("距離"+ds);setF("ref","鄰近"+a+pkFl(d.pkf)+(inn.length?"（"+inn.join("，")+"）":"")+(lo||!isFinite(num(d.pp))?"":"成交價"+fmt(num(d.pp))+"仟元"));run();return true}
+function ymList(){var d=new Date(),y=d.getFullYear()-1911,m=d.getMonth()+1,a=[];for(var i=0;i<13;i++){a.push(y+"/"+m);m--;if(m<1){m=12;y--}}return a}
+function dist(){var m=g("addr").match(/[市縣]([一-龥]{1,3}[區鄉鎮市])/);return m?m[1]:""}
+var ROADRE=/^[一-龥○]{1,10}?(?:大道|路|街)(?:[一二三四五六七八九十]+段)?/;
+function roadOf(a){var m=String(a||"").match(ROADRE);return m?m[0]:""}
+function subjRoad(){return roadOf(addrTxt().replace(/^.*?[縣市][一-龥]{1,3}[區鄉鎮市]/,""))}
+function cAddr(d){var a=d.addr||"",ds=d.dist||"";if(ds&&a.indexOf("高雄市")!==0&&!KS.some(function(k){return a.indexOf(k)===0}))return ds+a;return a}
+function splitDist(a){a=a.replace(/^高雄市/,"");var f=KS.filter(function(k){return a.indexOf(k)===0})[0];return f?{d:f,a:a.slice(f.length)}:{d:dist()||KS[0],a:a}}
+function migC(){C.forEach(function(c){var d=c.d;if(!d.dist){var p=splitDist(d.addr||"");d.dist=p.d;d.addr=p.a}if(d.pkref==null)d.pkref=(c.t=="jp");if(d.pkev==null)d.pkev=false;if(d.dm==null)d.dm=""})}
+function applySame(i){var d=C[i].d,sr=subjRoad(),sd=dist();if(sd)d.dist=sd;if(sr){var a=d.addr||"";d.addr=sr+a.replace(ROADRE,"")}}
+function defC(f,t){var k=f[0],pv=C.length?C[C.length-1].d:null;if(k=="ym")return YML[0];if(k=="dist")return (pv&&pv.dist)||dist()||KS[0];if(k=="addr")return roadOf(pv&&pv.addr)||subjRoad();if(k=="same")return false;if(k=="pkref")return t=="jp";if(k=="pkev")return false;if(k=="dm")return "";return dv(f)}
+function pkTxt(v){var a=String(v||"").split(",").filter(Boolean);return a.length<2?(a[0]||""):a.slice(0,-1).join("、")+"及"+a[a.length-1]}
+function srchTxt(){return addrTxt().replace(/\s*[0-9]+\s*樓.*$/,"").trim()+" 交通 學區 生活機能"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function drawCmp(T,u,pv,np){
+ var m=g("date").match(/([0-9]+)\s*年\s*([0-9]+)?/),age="—",now=new Date();
+ if(m){var dm=(now.getFullYear()-1911)*12+now.getMonth()+1-(num(m[1])*12+(num(m[2])||1));age=(Math.max(0,dm)/12).toFixed(1)+"(推算)"}
+ function row(cls,a){return "<tr"+(cls?' class="'+cls+'"':"")+">"+a.map(function(x){return "<td>"+esc(x)+"</td>"}).join("")+"</tr>"}
+ var h="<tr>"+["類別","年月","地址","樓層","屋齡(年)","土地(坪)","建物(坪)","車位(坪)","總價(仟元)","車位價(仟元)","建坪價(仟元)","建坪價差"].map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>";
+ h+=row("me",["本案",g("date"),addrTxt(),g("floor")+"/"+g("floors")+"F",age,g("land"),g("area"),np?"—":g("pa"),fmt(T),np?"—":fmt(pv),fmt(u),"—"]);
+ C.forEach(function(c,i){var d=c.d,cu=unitOf(d),df=(isFinite(cu)&&isFinite(u)&&u)?(cu-u)/u*100:NaN;h+=row("",[(c.t=="real"?"實價 #":"聯徵 #")+(i+1),d.ym,(d.same?"同社區":"")+cAddr(d),d.fl+"/"+d.tf+"F",d.age,d.land,d.area,NP?"—":d.pa,fmt(num(d.total)),NP?"—":fmt(num(d.pp)),fmt(cu),isFinite(df)?(df>0?"+":"")+df.toFixed(1)+"%":"—"])});
+ $("cmp").innerHTML=h}
+function amask(a){a=String(a||"").trim();if(!a)return"";var m=a.match(/^((?:[一-龥]{2,3}[市縣])?(?:[一-龥]{1,3}區|[一-龥]{1,3}?[鄉鎮市]))/),h=m?m[1]:"",r=a.slice(h.length),mk=function(d){return d.length==1?"x":d.length==2?d[0]+"x":d[0]+"x".repeat(d.length-2)+d[d.length-1]};r=r.replace(/([一-龥]{1,8}?)(路|街|大道)/,function(s,n,u){return(n.length==1?"x":n[0]+"x".repeat(n.length-1))+u}).replace(/[一二三四五六七八九十0-9]+段/,"x段").replace(/(?<![x0-9])([0-9]+)(?=巷|弄|號)/g,function(s,d){return mk(d)}).replace(/之([0-9]+)/g,"之x");return h+r}
+function addrTxt(){var a=g("addr").trim().replace(/[0-9]+鄰/g,"").replace(/(?<=[區鄉鎮市])[一-龥]{1,4}里(?![路街大道巷弄])/,"");return amask(a)||"○○○"}
+function cm(id){var v=g(id),m=TPL[id];return m.hasOwnProperty(v)?m[v]:v}
+function drawEv(){var e=$("evsel");e.innerHTML="";[EVN].concat(TP0.concat(CT).map(function(x){return x.n})).forEach(function(n){var o=document.createElement("option");o.textContent=n;e.appendChild(o)});var v=V.evsel!=null?V.evsel:TP0[0].n;e.value=v;if(e.value!=v)e.value=EVN;$("evtext").value=V.evtext!=null?V.evtext:TP0[0].t}
+function evPick(){var n=$("evsel").value,t="";TP0.concat(CT).forEach(function(x){if(x.n==n)t=x.t});$("evtext").value=t;run()}
+function evAdd(){var n=$("evname").value.trim(),t=$("evtext").value.trim(),h=$("evhint");if(!n||!t){h.textContent="請先輸入模板名稱與評述內容";return}if(TP0.some(function(x){return x.n==n})||n==EVN){h.textContent="名稱與內建模板重複，請換一個";return}var k=-1;CT.forEach(function(x,i){if(x.n==n)k=i});if(k>=0)CT[k].t=t;else CT.push({n:n,t:t});V.evsel=n;V.evtext=t;drawEv();$("evname").value="";h.textContent="已儲存模板「"+n+"」";run()}
+function evDel(){var n=$("evsel").value,h=$("evhint"),k=-1;CT.forEach(function(x,i){if(x.n==n)k=i});if(k<0){h.textContent="只能刪除自訂模板";return}CT.splice(k,1);V.evsel=EVN;V.evtext=$("evtext").value;drawEv();h.textContent="已刪除模板「"+n+"」";run()}
+function links(){}
+function save(){links();if(NOSAVE)return;try{var o={v:3,C:C,R:RULES,T:CT,V:{}};S1.concat(S3).forEach(function(f){o.V[f[0]]=g(f[0])});o.V.cnote=$("cnote").value;o.V.evtext=$("evtext").value;o.V.evsel=$("evsel").value;o.V.unit=$("unit").value;o.V.ratio=$("ratio").value;o.V.plan=$("plan").value;o.V.own=$("own").value;o.V.eloan=$("eloan").value;o.V.wage=$("wage").value;o.V.pset=$("pset").value;o.V.pcase=$("pcase").value;o.V.pbal=$("pbal").value;o.V.et1=ET["1"];o.V.et0=ET["0"];o.V.etr1=ET["r1"];o.V.etr0=ET["r0"];localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);C=o.C||[];CT=o.T||[];RULES=o.R||RULES;RULES.forEach(function(r,i){if(!r.f||r.f=="築巢優利貸款方案")r.f=DR[i]?DR[i].f:r.n;if(!r.tp)r.tp=DR[i]?DR[i].tp:""});V=o.V||{};RULES.forEach(function(r){r.tp=(r.tp||"").split("{規則}，").join("")});if(o.v!==3)RULES.forEach(function(r){var d=DR.filter(function(x){return x.n==r.n})[0];if(d)r.tp=d.tp});RULES.forEach(function(r){if(r.c==null)r.c=/築巢/.test(r.n)?1:0;if(r.b==null)r.b=80});var cur=RULES[V.plan];cur=cur&&cur.n;DR.forEach(function(d,i){if(!RULES.some(function(r){return r.n==d.n}))RULES.splice(i,0,JSON.parse(JSON.stringify(d)))});if(cur){for(var k=0;k<RULES.length;k++)if(RULES[k].n==cur)V.plan=String(k)}return true}}catch(e){}return false}
+function rst(){try{localStorage.removeItem(KEY)}catch(e){}V={};C=JSON.parse(JSON.stringify(EX));init2()}
+function clr(){NOSAVE=true;try{V={};S1.concat(S3).forEach(function(f){V[f[0]]=(RD[f[0]]!=null?RD[f[0]]:"")});V.cnote="";V.evtext="";V.evsel=EVN;V.unit="";V.ratio="";C=[];init2()}finally{NOSAVE=false}try{localStorage.removeItem(KEY)}catch(e){}}
+function init2(){fill();drawEv();$("cnote").value=V.cnote!=null?V.cnote:CN[0];cnDraw();$("unit").value=V.unit!=null?V.unit:"";$("ratio").value=V.ratio!=null?V.ratio:"";$("own").value=V.own||OWN[0];if(!$("own").value)$("own").selectedIndex=0;$("eloan").value=V.eloan||"房屋輕鬆貸第一類";if(!$("eloan").value)$("eloan").selectedIndex=0;$("pset").value=V.pset||"1";$("pcase").value=V.pcase||"";$("pbal").value=V.pbal||"";ET["1"]=V.et1||ET1;ET["0"]=V.et0||ET0;ET["r1"]=V.etr1||ER1;ET["r0"]=V.etr0||ER0;$("etp").value=ET[etKey()];$("wage").value=V.wage||"≥50萬元";if(!$("wage").value)$("wage").selectedIndex=0;drawR();drawC();run()}
+function parseC(){var n=0,bad=0;$("paste").value.split(String.fromCharCode(10)).forEach(function(l){l=l.trim();if(!l||l.indexOf("物件")<0)return;var t=l.indexOf("聯徵")>=0?"jp":"real";var m=l.match(/([0-9]+[/][0-9]+)(?:成交|鑑價)資料，(.+?)物件，(RC|RB)造([0-9]+)層(電梯大樓|無電梯大樓)之第([0-9]+)層，土地面積([0-9.]+)坪，建物面積([0-9.]+)坪[(（]不含(.+?)([0-9.]+)坪[)）]，屋齡([0-9.]+)年，(?:總價|勘估金額)([0-9,]+)仟元，扣除車位實價([0-9,]+)[仟千]元/);if(!m){bad++;return}var pm=m[9].match(/^(?:B[0-9]+[、及和,]?)+/),ps=pm?pm[0]:"",pf=(ps.match(/B[0-9]+/g)||[]).join(","),pt=m[9].slice(ps.length),sm=/^同社區/.test(m[2]),pa2=splitDist(m[2].replace(/^同社區/,""));C.push({t:t,d:{ym:m[1].replace(/\/0+/,"/"),addr:pa2.a,dist:pa2.d,pkref:/車位參考鄰近地區/.test(l)||t=="jp",same:sm,st:m[3]+"造",tf:m[4],bt:m[5],fl:m[6],land:m[7],area:m[8],pkf:pf,pkt:PKO.indexOf(pt)>=0?pt:PKO[0],pa:m[10],age:m[11],total:m[12].replace(/,/g,""),pp:m[13].replace(/,/g,"")}});n++});drawC();run();$("pmsg").textContent="已新增"+n+"筆"+(bad?"，"+bad+"行無法解析，請手動新增":"")}
+function fv(t){if(t.type=="checkbox")return t.checked;return t.tagName=="SELECT"&&t.value==OTH?t.nextElementSibling.value.trim():t.value}
+function zoneTxt(){var t=g("zoneT"),n=g("zoneN").split(",").filter(Boolean);if((t!="住宅區"&&t!="商業區")||!n.length)return t;return(n.length>1?n.slice(0,-1).join("、")+"及"+n[n.length-1]:n[0])+t}
+function setF(id,v){var e=$(id);if(e.classList.contains("dc")){dcSet(e,v);return}if(id=="zoneN"){drawZ(g("zoneT"),String(v).split(","));return}if(e.classList.contains("zc")){[].forEach.call(e.querySelectorAll("input"),function(c){c.checked=String(v).split(",").indexOf(c.value)>=0});return}if(e.tagName=="SELECT"){var ok=false;for(var i=0;i<e.options.length;i++)if(e.options[i].text==v&&v!=OTH)ok=true;if(ok||v===""){e.value=v===""?e.options[0].value:v;e.nextElementSibling.style.display="none"}else{e.value=OTH;e.nextElementSibling.value=v;e.nextElementSibling.style.display=""}}else e.value=v}
+function setU(v){$("unit").value=v;run()}
+function copyT(t,b,lab){function ok(){b.textContent="已複製";setTimeout(function(){b.textContent=lab},1500)}
+ function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,fb)}else fb()}
+function escH(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function setRep(t){var a=addrTxt()+AM,h=escH(t),e=escH(a);h=h.split(e).join('<b class="am">'+e+'</b>');$("rep").innerHTML=h;var c=$("chk");c.innerHTML+=(c.innerHTML?"<br>":"")+'<b>⚠ 地址已隱碼並標「（地址待修改）」，貼上後請記得改為真實地址</b>'}
+function copyR(){copyT($("rep").textContent,$("cp"),"複製")}
+document.addEventListener("input",function(e){var t=e.target,zg=t.closest?t.closest(".zc[data-i]"):null;if(zg){C[zg.dataset.i].d[zg.dataset.k]=[].filter.call(zg.querySelectorAll("input"),function(c){return c.checked}).map(function(c){return c.value}).join(",");upU(zg.dataset.i);run();return}if(t.classList.contains("oth"))t=t.previousElementSibling;if(t.tagName=="SELECT"&&t.nextElementSibling&&t.nextElementSibling.classList.contains("oth"))t.nextElementSibling.style.display=t.value==OTH?"":"none";if(t.id=="evsel"){evPick();return}if(t.id=="pset"||t.id=="eloan"){$("etp").value=ET[etKey()]||"";run();return}if(t.id=="etp"){ET[etKey()]=t.value;run();return}if(t.id=="cnsel"){cnPick();return}if(t.id=="cnote")cnSync();if(["nroad","nfw","nes","nms","nshop"].indexOf(t.id)>=0)envGen();if(t.id=="own")autoRef();if(t.id=="bs"){RULES[$("plan").value].b=Math.round((num(t.value)||0)*10);run();return}if(t.id=="tp"){RULES[$("plan").value].tp=t.value;run();return}
+ if(t.dataset.i!=null){C[t.dataset.i].d[t.dataset.k]=fv(t);if(t.dataset.k=="same"&&t.checked){applySame(t.dataset.i);drawC()}if(t.dataset.k=="pkev"&&t.checked){C.forEach(function(x,j){if(j!=t.dataset.i)x.d.pkev=false});drawC()}autoRef();upU(t.dataset.i)}
+ else if(t.dataset.r!=null){var r=RULES[t.dataset.r],k=t.dataset.k;r[k]=(k=="n"||k=="f")?t.value:k=="c"?(t.checked?1:0):num(t.value)||0;syncBs();if(k=="n"){var v=$("plan").value;drawRFocus(t.dataset.r);return}}
+ run()});
+function drawRFocus(i){var p=$("plan"),v=p.value;p.innerHTML=RULES.map(function(r,j){return '<option value="'+j+'">'+r.n+"</option>"}).join("");p.value=v;run()}
+$("plan").addEventListener("change",function(){$("tp").value=RULES[$("plan").value].tp||"";syncBs();run()});
+inputs(SA,"s1");inputs(SP.concat(SQ),"sp");inputs(SEF.concat(SE),"se");inputs(SE2,"se2");inputs(S3,"s3");
+if(!load()){C=[]}
+init2();
+$("addr").addEventListener("focus",function(){if(this.classList.contains("hl"))this.select()});
+<\/script>
+</body>
+</html>
+</script>
+<script type="text/plain" id="tpl2"><!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Credit Review Report Generator</title>
+<style>::placeholder{color:#a9b1ba;opacity:1}.dc{display:flex;gap:6px;align-items:center;margin-top:2px}.dc select{width:auto;flex:1;margin-top:0}.dc select:has(option:checked[value=""]){color:#a9b1ba}
+
+:root{--bg:#f3f5f4;--card:#fff;--ink:#1c2a2e;--mute:#5b6b6f;--line:#d5dcdb;--acc:#0f5c5c;--accbg:#e3f0ee;--warn:#9a4a00;--warnbg:#fff1e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#121819;--card:#1b2426;--ink:#e6eeee;--mute:#9db0b2;--line:#324042;--acc:#6cc3bb;--accbg:#1d3533;--warn:#ffb866;--warnbg:#3a2a14}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header{padding:16px 16px 4px;max-width:1280px;margin:auto}
+h1{font-size:20px;margin:0}
+header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1280px;margin:auto;padding:12px 16px 40px}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.out{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 10px;color:var(--acc)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.w{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--mute)}
+input,select,textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-top:2px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button{font:inherit;font-size:14px;border:1px solid var(--acc);background:var(--acc);color:var(--card);border-radius:6px;padding:7px 12px;cursor:pointer}
+button.s{background:transparent;color:var(--acc)}
+.comp{border:1px solid var(--line);border-radius:6px;padding:10px;margin-bottom:10px;background:var(--bg)}
+.comp input{background:var(--card)}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:14px}
+.stats b{color:var(--acc)}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:13px}
+.warn:empty{display:none}
+#rep{white-space:pre-wrap;line-height:1.85;font-size:14.5px}
+.bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--mute);margin:6px 0 0}
+.adv summary{cursor:pointer;color:var(--acc);margin:12px 0 8px}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}.ck input{width:auto;margin:0}
+.pchk{margin-top:6px;font-size:13px;border-radius:6px;padding:6px 10px}.pchk:empty{display:none}.pchk.okb{background:var(--accbg);color:var(--acc)}
+.sub{font-size:13px;color:var(--mute);margin:12px 0 6px;font-weight:600}
+</style>
+</head>
+<body>
+<header><h1>Credit Review Report Generator</h1><p>Enter data on the left and the report text updates live on the right. Press "Copy" (複製) and paste it into the system. Your data is saved automatically in this device's browser and kept until you press Clear.</p></header>
+<main>
+<div>
+
+<section><h2>1. 案件與產品</h2>
+<div class="g">
+<div class="w"><label>產品<select id="prod" data-f></select></label></div>
+<div class="w"><label>擔保品地址（填完整地址，報告中自動隱碼）<input id="addr" data-f placeholder="例：高雄市○○區"></label></div>
+<div class="w"><button class="s" type="button" onclick="pullAddr()">從勘估報告帶入地址</button> <button class="s" type="button" onclick="pullInc()">從 Infohubs 帶入收入</button> <span class="hint" id="amsg"></span></div>
+<div><label>額度（仟元）<input id="amt" data-f type="number"></label></div>
+<div><label>期間（年）<input id="yrs" data-f type="number" value="30"></label></div>
+<div><label>寬限期<select id="gr" data-f><option>無</option><option>有</option></select></label></div>
+<div id="gyw"><label>寬限期（年）<input id="gy" data-f type="number" value="1"></label></div>
+<div id="rtw"><label>適用利率（%）<input id="rate" data-f></label></div>
+<div id="flw"><label>利率底線（%）<input id="flo" data-f value="2.4"></label></div>
+<div id="sbw"><label>乙項名稱<input id="sub" data-f value="育兒家庭"></label></div>
+<div class="w"><label>核給年利率（%，選填；填寫後取代系統計算利率並加註核給說明）<input id="rfin" data-f placeholder="例：2.60"></label></div>
+</div>
+<div id="eBox">
+<div class="sub">房屋輕鬆貸減碼條件（依優惠利率減碼一覽表；不適用者免填，報告不會列出）</div>
+<div class="g">
+<div class="w"><label>二、年收入<select id="einc" data-f>
+<option value="">無</option>
+<option value="80|借款人年收入達80萬元以上">借款人年收入80萬以上</option>
+<option value="80|借款人與配偶合計年收入達120萬元以上">夫妻合計年收入120萬以上</option>
+<option value="100|借款人年收入達100萬元以上">借款人年收入100萬以上</option>
+<option value="100|借款人與配偶合計年收入達160萬元以上">夫妻合計年收入160萬以上</option>
+<option value="150|借款人年收入達150萬元以上">借款人年收入150萬以上</option>
+<option value="150|借款人與配偶合計年收入達180萬元以上">夫妻合計年收入180萬以上</option></select></label></div>
+<div class="w"><label>三、擔保品座落<select id="eloc" data-f>
+<option value="">無</option>
+<option value="tpl">臺北市、新北市A區（年收入未達80萬／夫妻合計未達120萬）</option>
+<option value="tph">臺北市、新北市A區（年收入達80萬以上／夫妻合計達120萬以上）</option>
+<option value="tx">桃園市、新竹縣市、臺中市、臺南市、高雄市A區</option>
+<option value="ot">其他縣市A區、新北市B區</option></select></label></div>
+<div><label>座落（報告用文字）<input id="eloct" data-f value="高雄市 A區"></label></div>
+<div><label>五、收支比條件<select id="erat" data-f><option value="auto">依收支比自動</option><option value="0">無</option><option value="0.08">160%以上（減0.08）</option><option value="0.13">200%以上（減0.13）</option><option value="0.18">250%以上（減0.18）</option></select></label></div>
+<div><label class="ck"><input type="checkbox" id="esav" data-f> 六、存款實績等達200萬元以上</label></div>
+<div><label class="ck"><input type="checkbox" id="espc" data-f> 七、特定專技人員</label></div>
+</div>
+<p class="hint">房屋輕鬆貸的「適用利率」欄請填減碼前的目前利率；有適用減碼時，報告會寫出減碼明細與減碼後利率，並以減碼後利率計算期金與收支比。第一類僅年收入100萬以上、收支比有減碼。</p>
+</div>
+<div id="mBox">
+<div class="sub">理財型房貸減碼條件（依利率表註1）</div>
+<div class="g">
+<div class="w"><label>年收入條件<select id="dinc" data-f>
+<option value="">無</option>
+<option value="0.12|借款人年收達80萬以上">年收80萬以上（減0.12）</option>
+<option value="0.12|借款人與配偶年收合計達120萬以上">夫妻合計120萬以上（減0.12）</option>
+<option value="0.17|借款人年收達100萬以上">年收100萬以上（減0.17）</option>
+<option value="0.17|借款人與配偶年收合計達160萬以上">夫妻合計160萬以上（減0.17）</option></select></label></div>
+<div class="w"><label>擔保品座落級距<select id="dloc" data-f>
+<option value="">無</option>
+<option value="0.17">台北市、新北市A區（減0.17）</option>
+<option value="0.10" selected>桃園、新竹縣市、台中、台南、高雄市A區（減0.10）</option>
+<option value="0.05">A區、新北市B區（減0.05）</option></select></label></div>
+<div><label>座落（報告用文字）<input id="loct" data-f value="高雄市A區"></label></div>
+<div><label>收支比條件<select id="drat" data-f><option value="auto">依收支比自動</option><option value="0">無</option><option value="0.08">140%以上（減0.08）</option><option value="0.13">170%以上（減0.13）</option><option value="0.18">200%以上（減0.18）</option></select></label></div>
+</div>
+<details class="adv"><summary>理財型房貸利率表（進階）</summary>
+<p class="hint">適用利率＝指標利率 I＋加碼數。I 預設 1.751，是由 115.1.9 公告的適用利率反推（2.838−1.087），請依最新公告調整。</p>
+<div class="g"><div><label>指標利率 I（%）<input id="idx" data-f value="1.751"></label></div><div><label>第一類加碼<input id="mg0" data-f value="1.087"></label></div><div><label>第二類加碼<input id="mg1" data-f value="1.287"></label></div><div><label>第三類加碼<input id="mg2" data-f value="1.887"></label></div></div></details>
+</div>
+</section>
+
+<section><h2>2. 借款人 KYC</h2>
+<div class="g">
+<div><label>借款人姓名<input id="nm" data-f></label></div>
+<div><label>稱謂<select id="sx" data-f><option>先生</option><option>小姐</option></select></label></div>
+<div><label>民國出生年<input id="by" data-f type="number" placeholder="例：69"></label></div>
+<div><label>婚姻<select id="mar" data-f><option>已婚</option><option>未婚</option><option>離婚</option></select></label></div>
+<div><label>未成年子女數<input id="kids" data-f type="text" inputmode="numeric" value="0"></label></div>
+<div><label>個人生活費（仟元/月）<input id="lb" data-f type="text" inputmode="decimal" value="17"></label></div>
+<div><label>每位未成年子女加計（仟元/月）<input id="lk" data-f type="text" inputmode="decimal" value="5"></label></div>
+<div><label>就業狀態<select id="ret" data-f><option>在職</option><option>退休</option></select></label></div><div><label>現職公司<input id="emp" data-f></label></div>
+<div><label>職稱<input id="ttl" data-f></label></div>
+<div><label>年資（年）<input id="ten" data-f></label></div>
+</div>
+<div class="sub">借款人生活收支（金額單位：仟元）</div>
+<div class="g"><div class="w"><label>收入來源類型<select id="itype" data-f><option value="0">綜合所得稅各類所得資料（報稅）</option><option value="1">非報稅薪資所得</option><option value="2">自營營業收入</option><option value="3">平台及承攬收入</option><option value="4">多元收入合併認列（報稅＋非報稅）</option><option value="5">收入認列方式（需佐證所得時選用）</option></select></label></div></div>
+<div class="g">
+<div><label>所得資料年度（民國）<input id="ty" data-f type="number"></label></div>
+<div class="tx"><label>全年薪資<input id="sal" data-f type="number"></label></div>
+<div><label>利息收入<input id="int" data-f type="number"></label></div>
+<div><label>股利收入<input id="dv" data-f type="number"></label></div>
+<div><label>其他收入<input id="oth" data-f type="number"></label></div>
+<div><label>應納稅額<input id="tax" data-f type="number"></label></div>
+<div><label>每月期金（留空＝自動計算）<input id="payo" data-f type="number" step="0.1"></label></div>
+<div><label>本行他案每月應繳期金（仟元）<input id="opay" data-f type="text" inputmode="decimal"></label></div>
+<div><label>其他借款每月應繳期金（仟元）<input id="xpay" data-f type="text" inputmode="decimal"></label></div>
+</div>
+
+<div class="g" id="ig1">
+<div class="w"><label>薪資佐證文件<input id="sdoc" data-f list="dl_sdoc" value="薪資入帳明細"></label><datalist id="dl_sdoc"><option value="薪資入帳明細"><option value="銀行存摺交易紀錄"></datalist></div>
+<div><label>每月薪資（仟元）<input id="msal" data-f type="text" inputmode="decimal"></label></div>
+<div><label>獎金名稱<input id="bonn" data-f value="獎金"></label></div>
+<div><label>獎金全年金額（仟元，無則留空）<input id="bon" data-f type="text" inputmode="decimal"></label></div>
+</div>
+<div class="g" id="ig2">
+<div class="w"><label>營業地點<input id="bplace" data-f></label></div>
+<div><label>營業項目<input id="bitem" data-f></label></div>
+<div><label>金流佐證文件<input id="bdoc" data-f list="dl_bdoc" value="銀行存摺明細"></label><datalist id="dl_bdoc"><option value="銀行存摺明細"><option value="交易紀錄"></datalist></div>
+<div><label>收款方式<input id="bpay" data-f list="dl_bpay" value="現金"></label><datalist id="dl_bpay"><option value="現金"><option value="轉帳"><option value="現金及轉帳"></datalist></div>
+<div class="w"><label class="ck"><input type="checkbox" id="bkon" data-f checked> 加入存摺交易明細佐證說明</label></div>
+<div class="bkx"><label>帳戶銀行<input id="bk" data-f></label></div>
+<div class="bkx"><label>帳號<input id="bacct" data-f></label></div>
+<div class="bkx"><label>查核期間起（年月）<input id="bfrom" data-f type="month"></label></div>
+<div class="bkx"><label>查核期間迄（年月）<input id="bto" data-f type="month"></label></div>
+<div class="bkx w"><label>主要入帳款項<input id="bkin" data-f list="dl_bkin" value="客戶轉帳及現金存入"></label><datalist id="dl_bkin"><option value="客戶轉帳及現金存入"><option value="客戶轉帳"><option value="現金存入"></datalist></div>
+</div>
+<div class="g" id="ig3">
+<div><label>平台名稱／工作項目<input id="plat" data-f></label></div>
+<div><label>收入佐證文件<input id="pdoc" data-f list="dl_pdoc" value="平台營收明細"></label><datalist id="dl_pdoc"><option value="平台營收明細"><option value="收入報表"></datalist></div>
+<div><label>年度營收（仟元）<input id="prev" data-f type="text" inputmode="decimal"></label></div>
+<div><label>撥款入帳銀行<input id="pbank" data-f></label></div>
+<div><label>實際入帳金額（仟元）<input id="pdep" data-f type="text" inputmode="decimal"></label></div>
+<div><label>採計基準<input id="pbasis" data-f list="dl_pbasis" value="實際入帳收入"></label><datalist id="dl_pbasis"><option value="實際入帳收入"><option value="淨收入"></datalist></div>
+</div>
+<div class="g" id="ig4">
+<div><label>其他工作類型<input id="mjob" data-f list="dl_mjob" value="兼職"></label><datalist id="dl_mjob"><option value="兼職"><option value="自營"><option value="平台承攬"></datalist></div>
+<div><label>非報稅收入佐證文件<input id="mdoc" data-f list="dl_mdoc" value="收入明細"></label><datalist id="dl_mdoc"><option value="收入明細"><option value="營收報表"><option value="銀行存摺交易紀錄"></datalist></div>
+<div><label>非報稅佐證所得（仟元）<input id="xo" data-f type="text" inputmode="decimal"></label></div>
+</div>
+<div class="g" id="gann"><div class="w"><label><span id="annl">全年認列收入</span><input id="ann" data-f type="text" inputmode="decimal"></label></div></div>
+<p class="hint" id="inchint">自營收入請區分營業額與營業淨利、平台收入請區分總營收與實際淨撥款，以淨額認列，避免重複認列或高估還款能力。</p>
+<div id="supB"><div class="sub">借款人：收入認列方式（需佐證所得時選用）</div><p class="hint">認列依據對應：①報稅所得＝預設，填上方欄位；②自營業商等其他收入＝改選上方「收入來源類型」；③報稅無法認列（轉職、當年度尚未申報）＝改選樣板一～四，依薪資單／存摺入帳明細估算。</p><div class="g"><div class="w"><label>認列方式<select id="stpl" data-f><option value="0">依上方報稅／其他所得認列（預設）</option><option value="1">樣板一：跨年度調薪（年化估算）</option><option value="2">樣板二：換工作（累計薪資年化九折）</option><option value="3">樣板三：職務異動（薪資重新估算）</option><option value="4">樣板四：依薪資單／存摺入帳明細認列（通用）</option></select></label></div></div><div id="stB"><div class="g" id="stB13"><div><label>概算全年收入（仟元）<input id="esv" data-f type="text" inputmode="decimal"></label></div><div><label>調薪／異動年度（民國）<input id="nyy" data-f></label></div><div><label>薪資單期間（例：115年1月至10月）<input id="spd" data-f></label></div><div><label>調薪／異動情形（例：考績晉級後本俸調升）<input id="chg" data-f></label></div><div id="stC1"><div><label>申報扶養對象（例：父親）<input id="dep" data-f></label></div></div><div id="stC3"><div><label>異動當月薪資交接補充（選填）<input id="chgn" data-f></label></div></div><div><label>其他說明（選填）<input id="snote" data-f></label></div></div><div class="g" id="stB2"><div><label>轉職年月（例：114年6月）<input id="jm" data-f></label></div><div><label>新任職公司<input id="jc" data-f></label></div><div><label>薪轉帳戶銀行<input id="jb" data-f></label></div><div><label>明細期間（例：114年6月至12月）<input id="jp" data-f></label></div><div><label>累計月數<input id="jn" data-f type="text" inputmode="decimal"></label></div><div><label>累計薪資（仟元）<input id="jcum" data-f type="text" inputmode="decimal"></label></div></div><div class="g" id="stB4"><div><label>認列原因（例：因生涯規劃，於115年4月轉職至XX任職）<input id="4r" data-f></label></div><div><label>認列年度（民國）<input id="4yr" data-f></label></div><div><label>佐證文件（例：員工薪資單及薪資所得總額明細）<input id="4doc" data-f></label></div><div><label>收入項目（薪資／退休金／租金…）<input id="4item" data-f value="薪資"></label></div><div><label>每月金額（仟元）<input id="4m" data-f type="text" inputmode="decimal"></label></div><div><label>年終獎金月數（無則空白）<input id="4b" data-f type="text" inputmode="decimal"></label></div><div><label>年化折扣<select id="4d" data-f><option value="0.9">打九折</option><option value="1">不打折</option><option value="0.8">打八折</option></select></label></div><div><label>入帳帳戶（銀行分行）<input id="4bk" data-f></label></div><div><label>帳號（報告僅顯示此欄；匿名時隱藏）<input id="4ac" data-f></label></div><div><label>明細期間（例：115年4月至11月）<input id="4pd" data-f></label></div></div></div></div><div class="g"><div class="w"><label>房貸壽險保險費貸款<select id="lins" data-f><option>無</option><option>有</option></select></label></div><div id="lpw"><div><label>壽險每月期金（仟元）<input id="lpay" data-f></label></div></div><div id="ldw"><div><label>DBR（倍）<input id="dbr" data-f></label></div></div></div>
+<details class="adv"><summary>期金計算說明</summary><p class="hint">期金自動計算：本息平均攤還，寬限期後以剩餘期間計算；理財循環性房貸若不適用請自行填入期金。</p></details>
+<div class="sub">保證人</div>
+<div class="g"><div class="w"><label>保證人<select id="gon" data-f><option>無</option><option>配偶</option><option>父親</option><option>母親</option><option>哥哥</option><option>弟弟</option><option>姊姊</option><option>妹妹</option><option>其他</option></select></label></div></div>
+<div id="gBox"><div class="g"><div><label>身分<select id="grole" data-f><option>保證人</option><option>連帶借款人</option></select></label></div><div><label>保證人姓名<input id="gnm" data-f></label></div><div><label>稱謂<select id="gsx" data-f><option>先生</option><option>小姐</option></select></label></div><div><label>民國出生年<input id="gby" data-f type="number"></label></div><div><label>就業狀態<select id="gret" data-f><option>在職</option><option>退休</option></select></label></div><div><label>現職公司<input id="gemp" data-f></label></div><div><label>職稱<input id="gttl" data-f></label></div><div><label>年資（年）<input id="gten" data-f></label></div><div><label>保證人生活費（仟元/月）<input id="glb" data-f type="text" inputmode="decimal" value="17"></label></div></div>
+<div class="sub">保證人所得（綜合所得稅各類所得資料，仟元，與借款人同年度）</div><div class="g"><div><label>全年薪資<input id="gsal" data-f type="number"></label></div><div><label>利息收入<input id="gint" data-f type="number"></label></div><div><label>股利收入<input id="gdv" data-f type="number"></label></div><div><label>其他收入<input id="goth" data-f type="number"></label></div><div><label>應納稅額<input id="gtax" data-f type="number"></label></div></div><div class="g"><div class="w"><label>保證人收入來源類型<select id="gitype" data-f><option value="0">綜合所得稅各類所得資料（報稅，如上）</option><option value="5">收入認列方式（需佐證所得時選用）</option></select></label></div></div><div id="supG"><div class="sub">保證人：收入認列方式（需佐證所得時選用）</div><p class="hint">認列依據對應：①報稅所得＝預設，填上方欄位；②自營業商等其他收入＝改選上方「收入來源類型」；③報稅無法認列（轉職、當年度尚未申報）＝改選樣板一～四，依薪資單／存摺入帳明細估算。</p><div class="g"><div class="w"><label>認列方式<select id="gstpl" data-f><option value="0">依上方報稅／其他所得認列（預設）</option><option value="1">樣板一：跨年度調薪（年化估算）</option><option value="2">樣板二：換工作（累計薪資年化九折）</option><option value="3">樣板三：職務異動（薪資重新估算）</option><option value="4">樣板四：依薪資單／存摺入帳明細認列（通用）</option></select></label></div></div><div id="gstB"><div class="g" id="gstB13"><div><label>概算全年收入（仟元）<input id="gesv" data-f type="text" inputmode="decimal"></label></div><div><label>調薪／異動年度（民國）<input id="gnyy" data-f></label></div><div><label>薪資單期間（例：115年1月至10月）<input id="gspd" data-f></label></div><div><label>調薪／異動情形（例：考績晉級後本俸調升）<input id="gchg" data-f></label></div><div id="gstC1"><div><label>申報扶養對象（例：父親）<input id="gdep" data-f></label></div></div><div id="gstC3"><div><label>異動當月薪資交接補充（選填）<input id="gchgn" data-f></label></div></div><div><label>其他說明（選填）<input id="gsnote" data-f></label></div></div><div class="g" id="gstB2"><div><label>轉職年月（例：114年6月）<input id="gjm" data-f></label></div><div><label>新任職公司<input id="gjc" data-f></label></div><div><label>薪轉帳戶銀行<input id="gjb" data-f></label></div><div><label>明細期間（例：114年6月至12月）<input id="gjp" data-f></label></div><div><label>累計月數<input id="gjn" data-f type="text" inputmode="decimal"></label></div><div><label>累計薪資（仟元）<input id="gjcum" data-f type="text" inputmode="decimal"></label></div></div><div class="g" id="gstB4"><div><label>補充說明（選填）<input id="g4r" data-f></label></div><div><label>認列年度（民國）<input id="g4yr" data-f></label></div><div><label>佐證文件（例：員工薪資單及薪資所得總額明細）<input id="g4doc" data-f></label></div><div><label>收入項目（薪資／退休金／租金…）<input id="g4item" data-f value="薪資"></label></div><div><label>每月金額（仟元）<input id="g4m" data-f type="text" inputmode="decimal"></label></div><div><label>年終獎金月數（無則空白）<input id="g4b" data-f type="text" inputmode="decimal"></label></div><div><label>年化折扣<select id="g4d" data-f><option value="0.9">打九折</option><option value="1">不打折</option><option value="0.8">打八折</option></select></label></div><div><label>入帳帳戶（銀行分行）<input id="g4bk" data-f></label></div><div><label>帳號（報告僅顯示此欄；匿名時隱藏）<input id="g4ac" data-f></label></div><div><label>明細期間（例：115年4月至11月）<input id="g4pd" data-f></label></div></div></div></div></div>
+<div id="xgBox"><div class="sub">第2位起：保證人／連帶借款人（最多再加2位）</div><div id="xgList"></div><div class="bar"><button class="s" type="button" id="xgAdd">＋新增一位</button> <button class="s" type="button" id="xgDel">－移除最後一位</button></div><p class="hint">第2位起提供基本資料與報稅所得（綜合所得稅各類所得）；若需「樣板一～四」等收入認列方式，請用第1位欄位。</p></div>
+<div class="stats" id="calc"></div>
+</section>
+
+<section id="buySec"><h2>3. 購屋資訊（僅購屋貸款）</h2>
+<div class="g">
+<div class="w"><label>購屋價格（仟元，僅供檢核，不列入報告）<input id="price" data-f type="text" inputmode="decimal" placeholder="例：15000"></label><div id="pchk" class="pchk"></div></div>
+<div><label>名下住宅<select id="own" data-f><option>名下無自用住宅</option><option>名下已有自用住宅</option></select></label></div>
+<div><label>目前居住之住宅<input id="res" data-f placeholder="例：租賃住宅／父母住宅"></label></div>
+<div><label>購屋類型<select id="ptype" data-f><option>中古屋</option><option>預售屋</option></select></label></div>
+<div><label>探詢／選定地區<input id="area" data-f value="高雄地區"></label></div>
+<div><label>簽約時間<input id="sign" data-f type="month"></label></div>
+</div>
+<div class="sub">自籌款項（最後一期為銀行貸款，自動帶入）</div>
+<div id="rows"></div>
+<div class="bar"><button class="s" type="button" onclick="addR()">＋ 新增一期</button></div>
+<div class="g"><div class="w"><label>自籌款主要來源（查證結果用）<input id="msrc" data-f placeholder="例：借款人薪資積蓄"></label></div></div>
+</section>
+
+<section><h2>4. 其他財力、徵信調查</h2>
+<div class="g">
+<div class="w" id="ofw"><label>其他財力或資力情形<input id="ofin" data-f value="無。"></label></div>
+<div><label>聯徵截至（月底）<input id="jd" data-f type="month"></label></div>
+<div><label>借款餘額（仟元）<input id="bal" data-f></label></div>
+<div><label>票交所查告截至<input id="td" data-f type="date"></label></div>
+<div class="w"><label class="ck"><input type="checkbox" id="k22" data-f checked> 含 K22 年收入段落</label></div>
+<div><label>K22 最近期日期<input id="kd" data-f type="date"></label></div>
+<div><label>K22 年收入（仟元）<input id="ky" data-f type="number"></label></div><div class="gk"><label>保證人 K22 最近期日期<input id="gkd" data-f type="date"></label></div><div class="gk"><label>保證人 K22 年收入（仟元）<input id="gky" data-f type="number"></label></div><div class="gk"><label>保證人申請書月收入（仟元）<input id="gam" data-f type="text" inputmode="decimal"></label></div><div class="gk"><label>保證人申請書年收入（仟元）<input id="gaa" data-f type="text" inputmode="decimal"></label></div>
+<div><label>申請書每月收入（仟元）<input id="am" data-f type="number"></label></div>
+<div><label>申請書年收入（仟元）<input id="aa" data-f type="number"></label></div>
+</div>
+
+<div class="sub">信用卡繳款情形（徵信調查第3點，依聯徵紀錄及客戶說明選用）</div>
+<div class="g">
+<div class="w"><label>信用卡模板<select id="cct" data-f><option value="0">不套用</option><option value="1">循環餘額</option><option value="2">單一對象異常紀錄</option><option value="3">借保雙方異常紀錄</option><option value="4">未收到信用卡帳單</option><option value="5">自動扣繳帳戶餘額不足</option><option value="6">未繳足最低應繳金額</option></select></label></div>
+<div id="ccw_o"><label>調查對象<select id="cco" data-f><option>借款人</option><option>保證人</option><option>借保雙方</option></select></label></div>
+<div id="ccw_r1"><label>借款人循環餘額（仟元）<input id="ccr1" data-f type="text" inputmode="decimal"></label></div>
+<div id="ccw_r2"><label>保證人循環餘額（仟元）<input id="ccr2" data-f type="text" inputmode="decimal"></label></div>
+<div id="ccw_d1"><label id="ccl_d1">紀錄代碼（如31、41、2N）<input id="ccd1" data-f></label></div>
+<div id="ccw_y1" class="w"><label id="ccl_y1">發生原因<input id="ccy1" data-f></label></div>
+<div id="ccw_d2"><label>保證人紀錄代碼（如31、41、2N）<input id="ccd2" data-f></label></div>
+<div id="ccw_y2" class="w"><label>保證人發生原因<input id="ccy2" data-f></label></div>
+</div>
+<p class="hint">以實際聯徵紀錄及客戶說明為依據選用模板；借款人與保證人異常情形不同時，請用「借保雙方異常紀錄」，避免重複描述。</p>
+</section>
+
+<section><h2>5. 其他</h2>
+<label>洗錢掃描結果範本（選擇後帶入下方文字，可再修改）<select id="o5t" data-f><option value="0">未命中（預設）</option><option value="1">買方命中負面新聞（非政治人物家屬）</option><option value="2">買方命中負面新聞（賭博網站、暴力討債）</option><option value="3">保證人命中負面新聞、政治人物（擔保品提供人兼保證人）</option><option value="4">交易有關對象命中負面新聞（毒油採購）</option><option value="5">買方命中負面新聞（收取回扣背信罪、偽造文書）</option><option value="6">賣方建設公司命中負面新聞（購買新成屋）</option></select></label><label>其他（命中時請自行修改）<textarea id="oth5" data-f rows="3">經查詢借款人及賣方依據防制洗錢及打擊資恐名單掃描結果，未命中。另查借款人身分證列管資料，無紀錄。</textarea></label>
+</section>
+</div>
+
+<div class="out"><section><h2>徵信綜合評述</h2><div class="warn" id="chk"></div>
+<div class="bar"><button onclick="copyR()" id="cp">複製（去個資化）</button><button class="s" onclick="clr()">清空所有欄位</button></div><label class="ck" style="margin-bottom:6px"><input type="checkbox" id="pv" checked> 預覽去個資化版本（取消勾選可看原文；複製一律是去個資化版）</label><p class="hint" style="margin:0 0 8px">複製出去的是去個資化版：姓名中間字、出生年、公司、現居住宅、帳號與建商名稱已遮蔽；地址隱碼並標「（地址待修改）」、姓名後標「（姓名待修改）」，貼上後請記得改為真實資料。</p>
+<div id="rep"></div></section></div>
+</main>
+<script>
+(function(){var PH={"amt": "例：10000", "rate": "例：2.2", "nm": "例：王○○", "emp": "例：○○股份有限公司", "ttl": "例：專員", "ten": "例：5", "ty": "例：114", "sal": "請輸入全年薪資", "int": "請輸入利息收入", "dv": "請輸入股利收入", "oth": "請輸入其他收入", "tax": "請輸入應納稅額", "payo": "留空＝自動計算", "opay": "例：12", "xpay": "例：8", "msal": "例：50", "bon": "無則留空", "bplace": "例：高雄市○○區", "bitem": "例：餐飲、零售", "bk": "例：○○銀行○○分行", "bacct": "請輸入帳號", "plat": "例：外送平台／接案平台", "prev": "例：600", "pbank": "例：○○銀行", "pdep": "例：580", "xo": "例：120", "ann": "請輸入全年認列收入", "esv": "例：720", "nyy": "例：114", "spd": "例：115年1月至10月", "chg": "例：考績晉級後本俸調升", "dep": "例：父親", "chgn": "選填", "snote": "選填", "jm": "例：114年6月", "jc": "例：○○股份有限公司", "jb": "例：○○銀行", "jp": "例：114年6月至12月", "jn": "例：7", "jcum": "例：350", "4r": "例：因生涯規劃，於115年4月轉職至○○任職", "4yr": "例：114", "4doc": "例：員工薪資單及薪資所得總額明細", "4m": "例：60", "4b": "無則空白", "4bk": "例：○○銀行○○分行", "4ac": "請輸入帳號", "4pd": "例：115年4月至11月", "lpay": "例：1.5", "dbr": "例：7.2", "gnm": "例：王○○", "gby": "例：65", "gemp": "例：○○股份有限公司", "gttl": "例：專員", "gten": "例：5", "gsal": "請輸入全年薪資", "gint": "請輸入利息收入", "gdv": "請輸入股利收入", "goth": "請輸入其他收入", "gtax": "請輸入應納稅額", "gesv": "例：720", "gnyy": "例：114", "gspd": "例：115年1月至10月", "gchg": "例：考績晉級後本俸調升", "gdep": "例：父親", "gchgn": "選填", "gsnote": "選填", "gjm": "例：114年6月", "gjc": "例：○○股份有限公司", "gjb": "例：○○銀行", "gjp": "例：114年6月至12月", "gjn": "例：7", "gjcum": "例：350", "g4r": "補充說明（選填）", "g4yr": "例：114", "g4doc": "例：員工薪資單及薪資所得總額明細", "g4m": "例：60", "g4b": "無則空白", "g4bk": "例：○○銀行○○分行", "g4ac": "請輸入帳號", "g4pd": "例：115年4月至11月", "bal": "例：8000", "ky": "請輸入年收入", "gky": "請輸入年收入", "gam": "請輸入月收入", "gaa": "請輸入年收入", "am": "請輸入月收入", "aa": "請輸入年收入", "ccr1": "例：0", "ccr2": "例：0", "ccd1": "例：31", "ccy1": "請輸入發生原因", "ccd2": "例：41", "ccy2": "請輸入發生原因", "oth5": "例：無命中；若命中請自行修改說明"},G=function(i){return document.getElementById(i)};
+Object.keys(PH).forEach(function(k){var e=G(k);if(e&&!e.getAttribute("placeholder"))e.setAttribute("placeholder",PH[k])});
+var d=new Date(),y=d.getFullYear()-1911,m=d.getMonth()+1,i,yy,mm;
+function dl(id,a){var e=document.createElement("datalist");e.id=id;e.innerHTML=a.map(function(x){return '<option value="'+x+'">'}).join("");document.body.appendChild(e)}
+var ya=[],ba=[],ma=[];for(i=y;i>=y-8;i--)ya.push(i);for(i=y-18;i>=y-90;i--)ba.push(i);
+for(yy=y;yy>=y-8;yy--)for(mm=(yy==y?m:12);mm>=1;mm--)ma.push(yy+"年"+mm+"月");
+dl("dl_roc",ya);dl("dl_by",ba);dl("dl_ym",ma);
+[["ty","dl_roc"],["nyy","dl_roc"],["gnyy","dl_roc"],["4yr","dl_roc"],["g4yr","dl_roc"],["by","dl_by"],["gby","dl_by"],["jm","dl_ym"],["gjm","dl_ym"]].forEach(function(x){var e=G(x[0]);if(e)e.setAttribute("list",x[1])});
+})();
+
+var $=function(i){return document.getElementById(i)},KEY="credit-v1",NOSAVE=false,AM="（地址待修改）";
+var PR=[
+{n:"108年至116年築巢優利貸-公教員工購屋貸款",l:"築巢優利貸（購屋）",g:"購屋",buy:1,r:"2.185",t:"cn"},
+{n:"青年安心成家購屋優惠貸款3.0方案",l:"青年安心成家3.0（購屋）",g:"購屋",buy:1,r:"2.275",t:"qa"},
+{n:"青年安心成家購屋優惠貸款3.0方案",l:"青年安心成家3.0（甲乙兩項）",g:"購屋",buy:1,r:"2.275",t:"qa2"},
+{n:"房屋輕鬆貸治家成長非循環貸款（第一類）",l:"房屋輕鬆貸 第一類",g:"增貸",r:"2.345",t:"e",c:"一"},
+{n:"房屋輕鬆貸治家成長非循環貸款（第二類）",l:"房屋輕鬆貸 第二類",g:"增貸",r:"",t:"e",c:"二"},
+{n:"房屋輕鬆貸治家成長非循環貸款（第三類）",l:"房屋輕鬆貸 第三類",g:"增貸",r:"",t:"e",c:"三"},
+{n:"個人理財循環性房貸優惠專案(第一類)",l:"理財型房貸 第一類",g:"理財型房貸",m:1,k:0,c:"一"},
+{n:"個人理財循環性房貸優惠專案(第二類)",l:"理財型房貸 第二類",g:"理財型房貸",m:1,k:1,c:"二"},
+{n:"個人理財循環性房貸優惠專案(第三類)",l:"理財型房貸 第三類",g:"理財型房貸",m:1,k:2,c:"三"}];
+function newRow(lab,sub){return{lab:lab||"",amt:"",date:"",payer:"",acct:"",so:!!sub,dest:"XX銀行受託信託財產專戶",bld:"",dacct:"",si:!!sub,ib:true,src:""}}
+function eff(i){var r=R[i],o={},q;if(i>0&&r.so){q=eff(i-1);o.payer=q.payer;o.acct=q.acct}else{o.payer=r.payer||"";o.acct=r.acct||""}if(i>0&&r.si){q=eff(i-1);o.dest=q.dest;o.bld=q.bld;o.dacct=q.dacct;o.ib=q.ib}else{o.dest=r.dest||"";o.bld=r.bld||"";o.dacct=r.dacct||"";o.ib=r.ib!==false}return o}
+var ANON="",R=[],CN="〇一二三四五六七八九十";
+function cn(n){return n<=10?CN[n]:String(n)}
+function nn(v){return String(v).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/．/g,".").replace(/[，,]/g,"")}
+function n(id){var v=parseFloat(nn($(id).value));return isNaN(v)?NaN:v}
+function fmt(x){return isFinite(x)?Math.round(x).toLocaleString("en-US"):"XX"}
+function f1(x){return isFinite(x)?x.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1}):"XX"}
+function nz(x){return isFinite(x)?Number(x.toFixed(1)).toLocaleString("en-US"):"XX"}
+function CM(id){var v=$(id).value.trim().replace(/,/g,"");if(!v)return "XX";return /^-?\d+(\.\d+)?$/.test(v)?v.replace(/^(-?\d+)/,function(x){return x.replace(/\B(?=(\d{3})+(?!\d))/g,",")}):v}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function T(id){var v=$(id).value.trim();return v||"XX"}
+function toDist(a){a=String(a||"").trim();var m=a.match(/^([一-龥]{2,3}[市縣](?:[一-龥]{1,3}區|[一-龥]{1,3}?[鄉鎮市]))/);return m?m[1]:a}
+function nmask(v){v=String(v||"").trim();if(!v)return"○○○（姓名待修改）";var n=v.length;return(n==1?v:n==2?v[0]+"○":v[0]+"○".repeat(n-2)+v[n-1])+"（姓名待修改）"}
+function AD(an){var a=cleanAddr($("addr").value.trim());return a?(an?amask(a)+AM:a):"XX"}
+function amask(a){a=String(a||"").trim();if(!a)return"";var m=a.match(/^((?:[一-龥]{2,3}[市縣])?(?:[一-龥]{1,3}區|[一-龥]{1,3}?[鄉鎮市]))/),h=m?m[1]:"",r=a.slice(h.length),mk=function(d){return d.length==1?"x":d.length==2?d[0]+"x":d[0]+"x".repeat(d.length-2)+d[d.length-1]};r=r.replace(/([一-龥]{1,8}?)(路|街|大道)/,function(s,n,u){return(n.length==1?"x":n[0]+"x".repeat(n.length-1))+u}).replace(/[一二三四五六七八九十0-9]+段/,"x段").replace(/(?<![x0-9])([0-9]+)(?=巷|弄|號)/g,function(s,d){return mk(d)}).replace(/之([0-9]+)/g,"之x");return h+r}
+function maskAddr(a){a=cleanAddr(a.trim());var m=a.match(/^(.{2,3}[市縣])(.{1,3}?[區鄉鎮市])/);return m?m[1]+m[2]+"○○○":"○○○"}
+function cleanAddr(a){return a.replace(/[0-9]+鄰/g,"").replace(/(?<=[區鄉鎮市])[一-龥]{1,4}里(?![路街大道巷弄])/,"")}
+function pmt(P,r,y,g){var m=y*12-g*12;if(!(P>0&&y>0&&m>0&&isFinite(r)))return NaN;var i=r/1200;return i==0?P/m:P*i/(1-Math.pow(1+i,-m))}
+var EINC={"80":[0,0.12,0.12],"100":[0.06,0.17,0.17],"150":[0.07,0.20,0.22]},ELOC={tpl:[0,0.17,0.12],tph:[0,0.17,0.17],tx:[0,0,0.10],ot:[0,0,0]},ESAV=[0,0.10,0],ESPC=[0,0.10,0];
+function tierOfE(x){return x>=250?0.18:x>=200?0.13:x>=160?0.08:0}
+function tierOf(x){return x>=200?0.18:x>=170?0.13:x>=140?0.08:0}
+
+function initProd(){var h="",g="";PR.forEach(function(p,i){if(p.g!=g){if(g)h+="</optgroup>";h+='<optgroup label="'+p.g+'">';g=p.g}h+='<option value="'+i+'">'+p.l+"</option>"});$("prod").innerHTML=h+"</optgroup>"}
+function drawR(){$("rows").innerHTML=R.map(function(r,i){
+ function inp(k,lab,cls,ty){return '<div class="'+(cls||"")+'"><label>'+lab+'<input '+(ty?'type="'+ty+'" ':"")+'data-r="'+i+'" data-k="'+k+'" value="'+esc(r[k]||"")+'"></label></div>'}
+ function ck(k,lab,def){var v=r[k]===undefined?def:r[k];return '<div class="w"><label class="ck"><input type="checkbox" data-r="'+i+'" data-k="'+k+'"'+(v?" checked":"")+'> '+lab+'</label></div>'}
+ var so=i>0&&r.so,si=i>0&&r.si;
+ return '<div class="comp"><div class="ch"><b>第'+cn(i+1)+'期</b><button class="s" type="button" onclick="delR('+i+')">刪除</button></div><div class="g">'+inp("lab","款項名稱")+inp("amt","金額（仟元）")+inp("date","支付日期","","date")
+ +(i>0?ck("so","匯出帳戶同上一期"):"")+(so?"":inp("payer","匯款戶名（空白＝借款人）")+inp("acct","匯款帳號"))
+ +(i>0?ck("si","匯入帳戶同上一期"):"")+(si?"":inp("dest","匯入帳戶","w")+ck("ib","匯入加註帳號",true)+(r.ib===false?"":inp("dacct","匯入帳號")))
+ +inp("src","資金來源（借款人…）","w")+"</div></div>"}).join("")}
+function addR(){R.push(newRow("",R.length>0));drawR();gen()}
+function delR(i){R.splice(i,1);drawR();gen()}
+function p2(x){return(x<10?"0":"")+x}
+function dd(f){var d=new Date(),pm=new Date(d.getFullYear(),d.getMonth(),0),td=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());if(f||!$("jd").value)$("jd").value=pm.getFullYear()+"-"+p2(pm.getMonth()+1);if(f||!$("td").value)$("td").value=td;if(f){$("kd").value=td;$("gkd").value=td}}
+function defaults(){$("ty").value=new Date().getFullYear()-1912;dd(true);$("rate").value=PR[0].r}
+function rocD(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?(m[1]-1911)+"年"+(+m[2])+"月"+(+m[3])+"日":"XX"}
+function rocS(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?(m[1]-1911)+"/"+m[2]+"/"+m[3]:"XX"}
+function rocM(v,pad){var m=/^(\d{4})-(\d{2})$/.exec(v||"");return m?(m[1]-1911)+"年"+(pad?m[2]:+m[2])+"月":"XX"}
+var O5=["經查詢借款人及賣方依據防制洗錢及打擊資恐名單掃描結果，買方XXX命中負面新聞，本案為XXXX非政治人物家屬，經覆核後可交易。另查借款人身分證列管資料，無紀錄。", "經查詢借款人及賣方依據防制洗錢及打擊資恐名單掃描結果，買方XXX命中負面新聞，本案為XXX，未涉及經營賭博網站、暴力討債，經覆核後可交易。另查借款人身分證列管資料，無紀錄。", "經查詢借款人及擔保品提供人兼一般保證人依據防制洗錢及打擊資恐名單掃描結果，保證人XXX命中負面新聞、政治人物，本案居住XX工作內容為XXX，命中名單居住地和工作、涉案之工作背景皆不同，經覆核後可交易。另查借款人、保證人身分證列管資料，無紀錄。", "經查詢買方、交易有關對象及賣方依據防制洗錢及打擊資恐名單掃描結果，交易有關對象XXX命中負面新聞，本案居住XX工作內容為XXX，未涉及毒油採購，經覆核後可交易。另查借款人身分證列管資料，無紀錄。", "經查詢借款人及賣方依據防制洗錢及打擊資恐名單掃描結果，買方XXX命中負面新聞，本案為XXX工作內容為XXX，未涉及收取回扣背信罪、教練偽造文書，經覆核後可交易。另查借款人身分證列管資料，無紀錄。", "經查詢借款人及賣方依據防制洗錢及打擊資恐名單掃描結果，賣方XXXXX股份有限公司命中負面新聞，本案為借款人向建設公司(賣方)購買新成屋，未涉及洗錢，經覆核後可交易。另查借款人身分證列管資料，無紀錄。"];
+$("o5t").addEventListener("change",function(){var i=+this.value,hg=$("gon").value!="無",D0="經查詢借款人及賣方依據防制洗錢及打擊資恐名單掃描結果，未命中。另查借款人身分證列管資料，無紀錄。",t=i?O5[i-1]:D0;if(hg&&i!=3)t=t.replace("經查詢借款人及賣方","經查詢借、保二人及賣方").replace("另查借款人身分證","另查借、保二人身分證");$("oth5").value=t;$("oth5").dispatchEvent(new Event("input",{bubbles:true}));gen()});
+function pullInc(){var m=$("amsg"),o=null,er=[],src=[["parent.S",function(){return parent.eval("JSON.stringify(S)")}],["parent.localStorage",function(){return parent.localStorage.getItem("dsb-calc-v2")}],["localStorage",function(){return localStorage.getItem("dsb-calc-v2")}]];
+ for(var q=0;q<src.length&&!o;q++){try{var v=src[q][1]();if(!v){er.push(src[q][0]+"：無資料");continue}var x=JSON.parse(v);if(x&&x.cases&&x.cases.length)o=x;else er.push(src[q][0]+"：無案件")}catch(e){er.push(src[q][0]+"：讀取失敗（"+(e.name||"錯誤")+"）")}}
+ if(!o){m.textContent="找不到 Infohubs 資料｜"+er.join("；")+"｜請先在 Infohubs 分頁輸入資料，並在同一瀏覽器、同一網址開啟";return}
+ try{var c=o.cases[o.cur||0]||o.cases[0],i=c.i||[],g=c.g||[],e=c.e||[],K=function(v){var r=Math.round((+v||0)/1000);return r?String(r):""},K1=function(v){v=(+v||0)/1000;return v?String(Math.round(v*10)/10):""},lo=(+c.la||+c.amt||0)*10;
+ if(c.name)$("nm").value=c.name;if(lo)$("amt").value=String(Math.round(lo));if(c.yr)$("yrs").value=String(c.yr);
+ $("sal").value=K(i[0]);$("int").value=K(i[1]);$("dv").value=K(i[2]);$("oth").value=K(i[3]);$("tax").value=K(i[4]);
+ $("opay").value=K1(e[1]);$("xpay").value=K1((+e[2]||0)+(+e[3]||0));
+ var hg=(c.gu||"").trim()||g.slice(0,4).some(function(x){return+x>0});
+ hg=relPush(c);
+ $("nm").dispatchEvent(new Event("input",{bubbles:true}));gen();m.textContent="已帶入 Infohubs（案件："+(c.name||"未命名")+"，來源："+(er.length?"備援":"即時")+"）"+(lo?"":"；Infohubs 未填貸款額度")+(hg?"；保證人關係預設配偶，請確認":"")}catch(e){m.textContent="帶入失敗："+(e&&e.message)}}
+function pullAddr(){var m=$("amsg");try{var o=JSON.parse(localStorage.getItem("appraisal-v2"));if(o&&o.V&&o.V.addr){$("addr").value=cleanAddr(o.V.addr);m.textContent="已帶入";gen();return}}catch(e){}m.textContent="找不到（需與勘估報告在同一瀏覽器與網址），請直接貼上地址"}
+
+function gen(){
+ var P=PR[+$("prod").value]||PR[0],buy=!!P.buy,m=!!P.m;
+ $("buySec").style.display=buy?"":"none";$("mBox").style.display=m?"":"none";$("rtw").style.display=m?"none":"";$("flw").style.display=(P.t=="e"&&P.c=="一")?"":"none";$("sbw").style.display=P.t=="qa2"?"":"none";$("gyw").style.display=$("gr").value=="有"?"":"none";$("ofw").style.display="";$("eBox").style.display=P.t=="e"?"":"none";$("rtw").querySelector("label").firstChild.textContent=P.t=="e"?"目前適用利率（%，減碼前）":"適用利率（%）";
+ var tp5=+$("itype").value==5,tp=tp5?0:+$("itype").value,cct=+$("cct").value,cco=$("cco").value,HG=$("gon").value!="無",stp=tp5?+$("stpl").value:0,gstp=HG&&$("gitype").value=="5"?+$("gstpl").value:0,TD0=(function(){var d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())})();
+ $("gBox").style.display=HG?"":"none";$("xgBox").style.display=HG?"":"none";[["ret","emp","ttl","ten"],["gret","gemp","gttl","gten"]].forEach(function(a){var r=$(a[0]).value=="退休";a.slice(1).forEach(function(id){$(id).parentNode.parentNode.style.display=r?"none":""})});$("supB").style.display=tp5?"":"none";$("supG").style.display=(HG&&$("gitype").value=="5")?"":"none";[].forEach.call(document.querySelectorAll(".gk"),function(e){e.style.display=HG?"":"none"});
+ ["","g"].forEach(function(q){var t=+$(q+"stpl").value;$(q+"stB").style.display=t?"":"none";$(q+"stB13").style.display=(t==1||t==3)?"":"none";$(q+"stB2").style.display=t==2?"":"none";$(q+"stB4").style.display=t==4?"":"none";$(q+"stC1").style.display=t==1?"":"none";$(q+"stC3").style.display=t==3?"":"none"});
+ $("lpw").style.display=$("ldw").style.display=($("lins").value=="有"||stp==3)?"":"none";
+ var D0="經查詢借款人及賣方依據防制洗錢及打擊資恐名單掃描結果，未命中。另查借款人身分證列管資料，無紀錄。",D1="經查詢借、保二人及賣方依據防制洗錢及打擊資恐名單掃描結果，未命中。另查借、保二人身分證列管資料，無紀錄。",o5=$("oth5");if(HG&&o5.value==D0)o5.value=D1;else if(!HG&&o5.value==D1)o5.value=D0;
+ [].forEach.call(document.querySelectorAll(".tx"),function(e){e.style.display=(tp==0||tp==4)?"":"none"});
+ for(var q0=1;q0<=4;q0++)$("ig"+q0).style.display=tp==q0?"":"none";
+ $("gann").style.display=(tp>=1&&tp<=3)?"":"none";$("inchint").style.display=tp==0?"none":"";
+ $("annl").textContent=["","全年收入合計（仟元，留空＝月薪×12＋獎金）","年度營業淨利（仟元）","採計全年收入（仟元）"][tp]||"";
+ [].forEach.call(document.querySelectorAll(".bkx"),function(e){e.style.display=$("bkon").checked?"":"none"});
+ var sh=function(id,v){$(id).style.display=v?"":"none"};
+ sh("ccw_o",cct==1||cct==2||cct==4||cct==5||cct==6);sh("ccw_r1",cct==1&&cco!="保證人");sh("ccw_r2",cct==1&&cco!="借款人");
+ sh("ccw_d1",cct==2||cct==3||cct==4||cct==5);sh("ccw_y1",cct==2||cct==3||cct==6);sh("ccw_d2",cct==3);sh("ccw_y2",cct==3);
+ $("ccl_d1").firstChild.textContent=cct==3?"借款人紀錄代碼（如31、41、2N）":"紀錄代碼（如31、41、2N）";
+ $("ccl_y1").firstChild.textContent=cct==3?"借款人發生原因":"發生原因";
+ var amt=n("amt"),yrs=n("yrs"),gy=$("gr").value=="有"?(n("gy")||0):0;
+ var sal=n("sal"),it=n("int")||0,dv=n("dv")||0,ot=n("oth")||0,tax=n("tax"),rep0=(isFinite(sal)?sal:0)+it+dv+ot,xo=n("xo"),msl=n("msal"),bon=n("bon"),ann=n("ann"),nt=tp==1?(isFinite(ann)?ann:(isFinite(msl)?msl*12+(bon||0):NaN)):ann,total=tp==0?rep0:tp==4?rep0+(xo||0):nt+it+dv+ot,taxv=tax,net=total-(isFinite(taxv)?taxv:0),mi=net/12;
+ var kids=Math.max(0,parseInt(nn($("kids").value))||0),lb=n("lb"),lk=n("lk"),live=(isFinite(lb)?lb:17)+(isFinite(lk)?lk:5)*kids,op=n("opay")||0,xp=n("xpay")||0;
+  var esv=n("esv"),gesv=n("gesv"),gsalv=n("gsal"),gitv=n("gint")||0,gdvv=n("gdv")||0,gotv=n("goth")||0,gtaxv=n("gtax");
+  var A4=function(q){var m=n(q+"4m"),b=n(q+"4b")||0,d=+$(q+"4d").value||1;return m>0?Math.round(m*(12+b)*d):NaN};var ann=function(q){var c=n(q+"jcum"),k=n(q+"jn");return c>0&&k>0?Math.round(c/k*12*0.9):NaN};
+  if(stp==2)sal=ann("");
+  if(stp>0){var bsv=stp==2?sal:stp==4?A4(""):esv;rep0=(isFinite(bsv)?bsv:0)+it+dv+ot;total=rep0;net=total-(isFinite(taxv)?taxv:0)}
+  var gcal=gstp==4?A4("g"):gstp==2?ann("g"):(gstp==1||gstp==3)?gesv:gsalv;
+  var gtot=(isFinite(gcal)?gcal:0)+gitv+gdvv+gotv,gnt=gtot-(isFinite(gtaxv)?gtaxv:0),cnt=HG?net+gnt:net;mi=cnt/12;
+  if(HG)live+=isFinite(n("glb"))?n("glb"):17;var GR=$("grole").value||"保證人",XGv=HG?XG.map(function(p){var s=+p.sal||0,tt=s+(+p.int||0)+(+p.dv||0)+(+p.oth||0);return{p:p,tt:tt,nt:tt-(+p.tax||0),role:p.role||"保證人"}}):[];XGv.forEach(function(q){cnt+=q.nt;live+=(q.p.lb===""||q.p.lb==null)?17:(+q.p.lb||0)});if(HG)mi=cnt/12;
+ var di=0,dit="",dl=0,dx=0,dsv=0,dpc=0,iv=$("dinc").value,e=P.t=="e",ek=({"一":0,"二":1,"三":2})[P.c];if(m){if(iv){var sp=iv.split("|");di=+sp[0];dit=sp[1]}dl=parseFloat($("dloc").value)||0}
+ if(e){var ev=$("einc").value;if(ev){var sp2=ev.split("|");di=(EINC[sp2[0]]||[0,0,0])[ek];dit=sp2[1]}dl=(ELOC[$("eloc").value]||[0,0,0])[ek];dsv=$("esav").checked?ESAV[ek]:0;dpc=$("espc").checked?ESPC[ek]:0;dx=dsv+dpc}
+ function sysRate(dr){return m?n("idx")+n("mg"+P.k)-di-dl-dr:n("rate")-di-dl-dx-dr}function calc(dr){var fr0=n("rfin"),rate=isFinite(fr0)?fr0:sysRate(dr);var pay=n("payo");if(!isFinite(pay))pay=m?(amt>0&&isFinite(rate)?amt*rate/1200:NaN):pmt(amt,rate,yrs,gy);var ex=pay+live+op+xp;return{rate:rate,pay:pay,ex:ex,ratio:mi/ex*100}}
+ var dr=0;if(m||e){var rs=$(m?"drat":"erat").value,tf=m?tierOf:tierOfE;if(rs=="auto"){var ts=[0.18,0.13,0.08,0];for(var q=0;q<4;q++){if(tf(calc(ts[q]).ratio)>=ts[q]){dr=ts[q];break}}}else dr=parseFloat(rs)||0}
+ var FRn=n("rfin"),FR=isFinite(FRn)?(function(x){var t=String(x),d=(t.split(".")[1]||"").length;return d>=3?t:x.toFixed(2)})(FRn):"",cc=calc(dr),base=m?n("idx")+n("mg"+P.k):NaN,dsum=di+dl+dx+dr;
+ var srt=sysRate(dr),rt=m?(isFinite(srt)?srt.toFixed(3):"XX"):T("rate"),ert=isFinite(srt)?srt.toFixed(3):"XX",r2=function(x){return parseFloat(x.toFixed(2))},ep=[];
+ if(e){if(di>0)ep.push(dit+r2(di)+"%");if(dl>0)ep.push("座落"+($("eloct").value.trim()||"擔保品座落級距")+r2(dl)+"%");if(dr>0)ep.push("收支比"+(dr==0.18?250:dr==0.13?200:160)+"%以上"+r2(dr)+"%");if(dsv>0)ep.push("在本行存款實績等折合新臺幣達200萬元以上"+r2(dsv)+"%");if(dpc>0)ep.push("特定專技人員"+r2(dpc)+"%")}
+ var etxt=ep.length?"，依條件最高可減碼"+r2(dsum)+"個百分點（"+ep.join("、")+"），故適用利率為"+ert+"%":"";
+ $("calc").innerHTML=(isFinite(total)?"<span>全年所得 <b>"+fmt(total)+"</b></span><span>年淨所得 <b>"+fmt(cnt)+"</b></span>":"")+"<span>月收入 <b>"+f1(mi)+"</b></span><span>每月"+(m?"利息":"期金")+" <b>"+f1(cc.pay)+"</b></span><span>生活費 <b>"+nz(live)+"</b></span><span>月支出 <b>"+f1(cc.ex)+"</b></span><span>收支比 <b>"+f1(cc.ratio)+"%</b></span>"+(m||(e&&dsum>0)?"<span>適用利率 <b>"+(m?rt:ert)+"%</b></span><span>減碼合計 <b>"+dsum.toFixed(2)+"</b></span>":"")+(FR?"<span>核給利率 <b>"+FR+"%</b></span>":"");
+ function mk(an){var addr=AD(an),A=fmt(amt),Y=isFinite(yrs)?yrs:"XX";
+ var gtxt=$("gr").value=="有"?"有寬限期"+(isFinite(gy)?gy:"XX")+"年":"無寬限期";
+ var xn=function(q){return an?nmask(q.p.nm||""):(q.p.nm||"XXX")},
+xb=function(q){var p=q.p;return q.role+xn(q)+(p.sx||"先生")+"，民國"+(an?"○○":(p.by||"XX"))+"年生"+(p.ret=="退休"?"，已退休。":"，現職"+(an?"○○○":(p.emp||"XX"))+"擔任"+(p.ttl||"XX")+"一職，年資約"+(p.ten||"XX")+"年。")},
+xi=function(q){var p=q.p,o=[["利息收入",+p.int||0],["股利收入",+p.dv||0],["其他收入",+p.oth||0]].filter(function(x){return x[1]>0}).map(function(x){return x[0]+fmt(x[1])+"仟元"});return q.role+xn(q)+"提供"+T("ty")+"年度綜合所得稅各類所得資料清單，全年薪資約"+fmt(+p.sal||0)+"仟元"+(o.length?"，另有"+o.join("、")+"，合計"+fmt(q.tt)+"仟元":"")+"；扣除應納稅額"+fmt(+p.tax||0)+"仟元（財政部稅務入口網試算）後，年淨所得約"+fmt(q.nt)+"仟元"},
+GP=HG?[{rel:$("gon").value,nm:(an?nmask($("gnm").value):T("gnm")),role:GR}].concat(XGv.map(function(q){return{rel:q.p.rel||"",nm:xn(q),role:q.role}})):[],
+gs=GP.filter(function(r){return r.role!="連帶借款人"}),cs=GP.filter(function(r){return r.role=="連帶借款人"}),
+NP=GP.length+1,aG=cs.length==0,aC=gs.length==0,
+GL=(GP.length==1&&aG)?"借保雙方":aG?"借、保"+cn(NP)+"人":aC?"借款人及連帶借款人共"+cn(NP)+"人":"借款人、保證人及連帶借款人共"+cn(NP)+"人",
+GN=aG?"保證人":aC?"連帶借款人":"保證人及連帶借款人",
+gtx=(gs.length?"借款人為加強授信條件，主動提供"+gs.map(function(r){return r.rel+r.nm}).join("、")+"為一般保證人。":"")+(cs.length?(gs.length?"另":"")+"由"+cs.map(function(r){return r.rel+r.nm}).join("、")+"擔任連帶借款人，共同負償還責任。":""),
+PP=function(s){if(!HG||(GP.length==1&&aG))return s;return s.replace(/借、保二人/g,GL).replace(/借保兩人/g,GL).replace(/借保雙方/g,GL).replace(/借款人及保證人/g,"借款人及"+GN)};
+var L=["徵信綜合評述："];
+ L.push("1.本案借款人"+(buy?"為購置位於":"提供位於")+addr+(buy?"房地":"房地為擔保")+"，申請「"+P.n+(P.t=="qa2"?"」及「青年安心成家購屋優惠貸款（"+T("sub")+"）":"")+"」，額度"+A+"仟元，期間"+Y+"年"+((m&&$("gr").value!="有")?"":"，"+gtxt)+"。"+(HG?gtx:"")+($("gr").value=="有"?"因借款人考量整體資金運用及理財規劃，購置本擔保品除須支應購屋頭期款外，後續尚有家具購置及房屋裝潢等相關支出，為保留資金彈性，兼顧日常生活開銷及預備金需求，爰申請暫緩償還本金"+(isFinite(gy)?gy:"XX")+"年。":""));
+ L.push("");L.push("2.借款人KYC：");
+ var by=$("by").value.trim();
+ L.push("(1)基本資料：借款人"+(an?nmask($("nm").value):T("nm"))+$("sx").value+"，民國"+(an?"○○":(by||"XX"))+"年生，"+$("mar").value+(kids>0?"育有未成年子女"+cn(kids)+"人":"，無育有未成年子女")+($("ret").value=="退休"?"，已退休。":"，現職"+(an?"○○○":T("emp"))+"擔任"+T("ttl")+"一職，年資約"+T("ten")+"年。")+(HG?GR+(an?nmask($("gnm").value):T("gnm"))+$("gsx").value+"，民國"+(an?"○○":T("gby"))+"年生"+($("gret").value=="退休"?"，已退休。":"，現職"+(an?"○○○":T("gemp"))+"擔任"+T("gttl")+"一職，年資約"+T("gten")+"年。")+XGv.map(xb).join(""):""));
+ var ex=[["利息收入",it],["股利收入",dv],["其他收入",ot]].filter(function(x){return x[1]>0}).map(function(x){return x[0]+fmt(x[1])+"仟元"});
+ var exs=ex.length?"，另有"+(ex.length>1?ex.slice(0,-1).join("、")+"及"+ex[ex.length-1]:ex[0])+"，合計"+fmt(total)+"仟元":"";
+ var lt=HG?GL+(kids>0?"（含未成年子女）":"")+"約"+nz(live)+"仟元":kids>0?"含計未成年生活費共"+nz(live)+"仟元":"約"+nz(live)+"仟元";
+ var pst="本案每月應繳"+(m?"利息":"期金")+f1(cc.pay)+"仟元"+(op>0?"、本行他案每月應繳期金"+f1(op)+"仟元":"")+(xp>0?"、其他借款每月應繳期金"+f1(xp)+"仟元":"")+"及每月生活費"+lt;
+ var s2=("(2)生活收支狀況：依借款人提供"+T("ty")+"年度綜合所得稅各類所得資料清單，全年薪資約"+fmt(sal)+"仟元"+exs+"；扣除應納稅額"+(isFinite(tax)?fmt(tax):"XX")+"仟元（財政部稅務入口網試算）後，年淨所得約"+fmt(net)+"仟元");
+ if(tp!=0){var tm,pf=function(v){return isFinite(v)?fmt(v):"XX"};
+  if(tp==1)tm="借款人目前受聘於"+(an?"○○○":T("emp"))+"擔任"+T("ttl")+"，因薪資所得未列入綜合所得稅資料，依其提供之"+T("sdoc")+"查核，每月薪資約"+pf(msl)+"仟元"+(bon>0?"，另有"+($("bonn").value.trim()||"獎金")+"約"+pf(bon)+"仟元":"")+"，全年收入合計約"+pf(nt)+"仟元，經核對帳戶交易紀錄，薪資入帳日期及金額與所述情形相符，收入來源尚屬明確。";
+  else if(tp==2)tm="借款人目前於"+(an?"○○○":T("bplace"))+"從事"+T("bitem")+"，經實地訪查並拍照存證，依其提供之收入說明書及"+T("bdoc")+"查核，營業收入主要透過"+T("bpay")+"方式收取，相關資金流向與營業模式尚屬相符，扣除進貨成本及營業必要支出後，年度營業淨利約"+pf(nt)+"仟元。";
+  else if(tp==3)tm="借款人目前從事"+T("plat")+"，依其提供之"+T("pdoc")+"顯示，年度營收約"+pf(n("prev"))+"仟元，經與"+T("pbank")+"帳戶實際撥款入帳紀錄交叉核對，入帳金額約"+pf(n("pdep"))+"仟元，考量"+T("ty")+"年度資料完整性及收入穩定性，爰採計"+T("ty")+"年度"+T("pbasis")+"約"+pf(nt)+"仟元作為評估基準。";
+  else tm="依借款人提供之"+T("ty")+"年度綜合所得稅各類所得資料清單，全年薪資、股利及其他所得合計約"+pf(rep0)+"仟元，另從事"+T("mjob")+"等工作，相關收入未列入綜合所得稅資料，依其提供之"+T("mdoc")+"交叉核對，其他佐證所得約"+pf(xo)+"仟元，綜上，年度所得合計約"+pf(total)+"仟元，爰作為本案還款能力評估參據。";
+  if(tp==2&&$("bkon").checked)tm+="借款人提供"+T("bk")+"（帳號："+(an?"○○○○○○○○○○":T("bacct"))+"）存摺交易明細，經查核"+rocM($("bfrom").value)+"至"+rocM($("bto").value)+"期間帳戶交易紀錄，主要有"+T("bkin")+"等款項，入帳頻率及金額尚屬穩定，與其所述從事"+T("bitem")+"業務之營業收入來源尚屬相符，相關入帳紀錄可供佐證其營業收入情形。";
+  if(tp<4&&ex.length)tm+="另有"+(ex.length>1?ex.slice(0,-1).join("、")+"及"+ex[ex.length-1]:ex[0])+"，"+T("ty")+"年度收入合計約"+pf(total)+"仟元。";
+  s2="(2)生活收支狀況："+tm+(isFinite(taxv)?"扣除應納稅額"+fmt(taxv)+"仟元（財政部稅務入口網試算）後，年淨所得約"+fmt(net)+"仟元":"")}
+ var tyy=T("ty"),gnn=an?"○○○":T("gnm"),
+  tseg=function(t,q,who,s0,cal,dv0,tx0,nt0,tt0){var ny_=T(q+"nyy");
+   if(t==4){var A=function(i){return $(q+i).value.trim()},it4=A("4item")||"薪資",mm=n(q+"4m"),bb=n(q+"4b")||0,dd=+$(q+"4d").value||1,dn=dd==0.9?"九折":dd==0.8?"八折":"",
+    oi=q==""?[it,dv,ot]:[gitv,gdvv,gotv],ox=[["利息收入",oi[0]],["股利收入",oi[1]],["其他收入",oi[2]]].filter(function(x){return x[1]>0}).map(function(x){return x[0]+fmt(x[1])+"仟元"}),
+    ac=an?"○○○○":T(q+"4ac"),bkx=A("4bk"),dc=A("4doc"),
+    hd=q=="g"?who+"部分，"+(A("4r")?A("4r")+"，":""):(A("4r")?who+A("4r")+"，爰以"+T(q+"4yr")+"年度"+it4+"所得作為收入認列依據。":""),
+    cl=[];
+   if(bkx&&dc)cl.push("另經查"+who+"提供之"+bkx+"（帳號："+ac+"）"+T(q+"4pd")+"交易明細，各月"+it4+"入帳紀錄均可與佐證資料核對");
+   if(ox.length)cl.push((cl.length?"":"另")+"有"+ox.join("、"));
+   cl.push((cl.length?"並":"")+(tx0>0?"扣除應納稅額"+fmt(tx0)+"仟元（財政部稅務入口網試算）後，年淨所得約"+fmt(nt0)+"仟元":"全年所得"+(ox.length?"合計":"")+"約"+fmt(tt0)+"仟元"));
+   return hd+"依據"+who+"提供之"+(dc||(bkx?bkx+"（帳號："+ac+"）交易明細":"XX"))+"，每月"+it4+"約"+fmt(mm)+"仟元"+(bb>0?"，年終獎金以"+bb+"個月估算":"")+"，全年"+it4+"年化"+(dn?"後再打"+dn+"認列":"認列")+"約"+fmt(cal)+"仟元。"+cl.join("，")+"。"}
+   if(t==2)return who+"因生涯規劃於"+T(q+"jm")+"轉職至"+T(q+"jc")+"，依其提供之"+T(q+"jb")+"薪轉帳戶明細，自"+T(q+"jp")+"共"+T(q+"jn")+"個月，累計薪資約"+T(q+"jcum")+"仟元；考量轉職期間未滿一年，採年化並打九折保守估算，全年薪資約"+fmt(cal)+"仟元，扣除應納稅額"+(isFinite(tx0)?fmt(tx0):"XX")+"仟元（財政部稅務入口網試算）後，年淨所得約"+fmt(nt0)+"仟元。";
+   var cg=$(q+"chgn").value.trim(),dp=$(q+"dep").value.trim(),sn=$(q+"snote").value.trim(),
+   b="依"+who+"提供之"+tyy+"年度綜合所得稅各類所得資料清單，全年薪資所得約"+fmt(s0)+"仟元。考量"+who+(t==1?"於"+ny_+"年度"+T(q+"chg"):T(q+"chg"))+"，爰參酌其提供之"+T(q+"spd")+"薪資單"+(t==1?"及獎金明細，將薪資及獎金分別年化估算，":"、加班費及各項津貼、獎金明細，重新估算當年度收入。"+(cg?cg+"。":"")+"其餘月份則依薪資單所列薪資及獎金分別年化推估，")+"全年收入概算約"+fmt(cal)+"仟元。另"+ny_+"年度已核發獎金係依"+tyy+"年度調薪前之薪資基準計算，調薪後之獎金預計於"+(isFinite(+ny_)?(+ny_+1):"XX")+"年度發放，故本次估算尚未反映調薪後獎金之影響，收入估算尚屬保守。";
+   if(t==1)b+=tx0>0?(dp?"另據"+tyy+"年綜合所得稅申報收執聯"+who+"扶養"+dp+"，":"")+"扣除應納稅額"+fmt(tx0)+"仟元（財政部稅務入口網試算）後，年淨所得約"+fmt(nt0)+"仟元。":(dp?"另據"+tyy+"年綜合所得稅申報收執聯"+who+"扶養"+dp+"，爰將年化收入及相關扶養情形":"爰將年化收入")+"納入財政部稅務入口網試算後，無須繳納所得稅。";
+   else b+=(dv0>0?"另加計"+ny_+"年度配發股利約"+fmt(dv0)+"仟元，":"")+"合計約"+fmt(tt0)+"仟元"+(tx0>0?"，扣除應納稅額"+fmt(tx0)+"仟元（財政部稅務入口網試算）後，年淨所得約"+fmt(nt0)+"仟元":"")+"。";
+   return b+(sn?sn+"。":"")},
+  gxl=[["利息收入",gitv],["股利收入",gdvv],["其他收入",gotv]].filter(function(x){return x[1]>0}).map(function(x){return x[0]+fmt(x[1])+"仟元"}),
+  gxt=gxl.length?"，另有"+(gxl.length>1?gxl.slice(0,-1).join("、")+"及"+gxl[gxl.length-1]:gxl[0])+"，合計"+fmt(gtot)+"仟元":"",
+  gnormal=GR+gnn+"提供"+tyy+"年度綜合所得稅各類所得資料清單，全年薪資約"+fmt(gsalv)+"仟元"+gxt+"；扣除應納稅額"+(isFinite(gtaxv)?fmt(gtaxv):"XX")+"仟元（財政部稅務入口網試算）後，年淨所得約"+fmt(gnt)+"仟元",
+  bseg=stp==0?s2:"(2)生活收支狀況："+tseg(stp,"","借款人",sal,stp==2?sal:stp==4?A4(""):esv,dv,taxv,net,total),
+  gseg=!HG?"":(gstp==0?gnormal:tseg(gstp,"g",GR+gnn,gsalv,gcal,gdvv,gtaxv,gnt,gtot))+XGv.map(function(q){return"；"+xi(q)}).join(""),
+  t2c=stp==2||gstp==2||stp==4||gstp==4,t4c=stp==4||gstp==4,dot=function(x){return /。$/.test(x)},
+  cb=bseg+(HG?(dot(bseg)?"":"；")+gseg:""),
+  sum1=HG?(t2c?(t4c?"綜上，借款人及保證人合計年淨所得約":"綜上，借、保二人合計年淨所得約"):"綜上，合併借款人及保證人收入，全年淨所得約")+fmt(cnt)+"仟元，":(stp>0?(t2c?"綜上，":"綜上，年淨所得約"+fmt(cnt)+"仟元，"):""),
+  tlx="折算月平均收入約"+f1(mi)+"仟元，"+(t2c?"足以支應":(HG||stp>0)?"尚足支應":"足應")+"每月支出"+f1(cc.ex)+"仟元（"+pst+"），收支比約"+f1(cc.ratio)+"%，尚具還款能力。",
+  s3t=cb+(dot(cb)?"":(HG?"；":"，"))+sum1+tlx;
+  if($("lins").value=="有"||stp==3)s3t+="另本案房貸壽險保險費貸款每月期金約"+T("lpay")+"仟元，未逾每月薪資收入三分之一，DBR約"+($("dbr").value.trim()||"X.XX")+"倍。";
+  L.push(s3t);
+ var k=3;
+ if(buy){
+  L.push("(3)購屋貸款目的：借款人"+$("own").value+"，目前居住之住宅為"+(an?"○○○":T("res"))+"，考量自住使用，購入本案押品。");
+  var sg=rocM($("sign").value,1);
+  L.push("(4)購屋過程："+($("ptype").value=="中古屋"?"借款人探詢"+T("area")+"中古屋，透過仲介介紹符合需求，於"+sg+"簽訂本案契約。":"借款人考量自住需求，選定"+T("area")+"預售案，於"+sg+"簽訂買賣契約。"));
+  L.push("(5)自籌款項資金來源：");
+  R.forEach(function(r,i){var e=eff(i),py=an?nmask(e.payer||$("nm").value):(e.payer||$("nm").value.trim()||"XX");L.push("第"+cn(i+1)+"期（"+(r.lab||"XX")+"）新臺幣"+(r.amt?fmt(parseFloat(String(r.amt).replace(/,/g,""))):"XX")+"仟元："+(r.date>TD0?"預計於":"於")+rocD(r.date)+"支付，"+(r.date>TD0?"擬由":"由")+"借款人"+py+"帳戶（帳號："+(an?"○○○○":(e.acct||"XX"))+"）匯至"+(e.dest||"XX")+(e.ib?"（帳號："+(an?"○○○○":(e.dacct||"XX"))+"）":"")+"；資金來源為借款人"+(r.src||"XX")+"。")});
+  L.push("第"+cn(R.length+1)+"期（銀行貸款）新臺幣"+A+"仟元，擬由本行貸款支應。");
+  L.push("查證結果：經查本案自籌款項主要來源為借款人"+T("msrc")+"，並檢視相關存摺明細資料，資金來源尚屬合理；未發現有以「借款人或他人」向「本行或其他金融機構」借貸資金支應之情形。");
+  k=6}
+ L.push("("+k+")其他財力或資力情形："+($("ofin").value.trim()||"無。"));
+ L.push("");L.push("3.徵信調查：");
+ L.push(HG?"(1)經詢據聯徵中心資料，截至"+rocM($("jd").value)+"底止，借款人及保證人於金融機構借款餘額為"+CM("bal")+"仟元，借、保兩人主債務均無不良債信紀錄，共同債務/從債務無逾期催收紀錄。另查臺灣票據交換所資料，截至"+rocD($("td").value)+"止，借保兩人最近三年均無退票紀錄，最近六個月內無退票已辦理清償註記紀錄。":"(1)經詢據聯徵中心資料，截至"+rocM($("jd").value)+"底止借款人在金融機構借款餘額"+CM("bal")+"仟元，主債務無不良債信紀錄，共同債務/從債務無逾期催收紀錄；另詢據臺灣票據交換所查告，借款人截至"+rocD($("td").value)+"止最近三年無退票紀錄，最近六個月內無退票已辦理清償註記紀錄。");
+ if($("k22").checked&&HG)L.push("(2)依K22發卡機構報送信用卡戶基本資訊，借款人最近一期（"+rocS($("kd").value)+"）其他金融機構報送之年收入為"+CM("ky")+"仟元，與「消費者貸款申請書暨約定事項」內容每月收入"+CM("am")+"仟元(年收入"+CM("aa")+"仟元)，略有差異；保證人最近一期（"+rocS($("gkd").value)+"）其他金融機構報送之年收入為"+CM("gky")+"仟元，與本案申請書所載月收入"+CM("gam")+"仟元（年收入"+CM("gaa")+"仟元）亦有所差異，主要係申辦時提供之所得佐證資料完整性不同所致。");else if($("k22").checked)L.push("(2)K22發卡機構報送信用卡戶基本資訊，借款人最近期（"+rocS($("kd").value)+"）其他金融機構報送之年收入為"+CM("ky")+"仟元，與「消費者貸款申請書暨約定事項」內容每月收入"+CM("am")+"仟元(年收入"+CM("aa")+"仟元)，略有差異，係申辦時提供所得資料不同所致。");
+ if(cct>0){var tg=cco,d1=T("ccd1"),y1=T("ccy1"),r1=fmt(n("ccr1")),r2=fmt(n("ccr2")),ct;
+  if(cct==1)ct=tg=="借保雙方"?"借款人及保證人信用卡循環餘額分別為"+r1+"仟元及"+r2+"仟元，借保雙方長期有使用循環信用情形，惟均維持正常繳款。":tg+"信用卡循環餘額為"+(tg=="借款人"?r1:r2)+"仟元，長期有使用循環信用情形，惟均維持正常繳款。";
+  else if(cct==2)ct=tg+"近一年信用卡曾出現"+d1+"紀錄，係因"+y1+"所致，惟後續已於次月全額補繳完成，目前信用卡使用及繳款狀況均屬正常。";
+  else if(cct==3)ct="借款人近一年信用卡曾有"+d1+"紀錄，係因"+y1+"所致，惟於次月已全額補繳；保證人近一年信用卡曾有"+T("ccd2")+"紀錄，係因"+T("ccy2")+"所致，亦於次月全額補繳。查借、保雙方目前信用卡使用及繳款情形均屬正常。";
+  else if(cct==4)ct=tg+"近一年信用卡曾出現"+d1+"紀錄，據表示係因當期未收到信用卡帳單所致，惟後續已於次月全額補繳完成，目前信用卡使用及繳款狀況均屬正常。";
+  else if(cct==5)ct=tg+"近一年信用卡曾出現"+d1+"紀錄，係因自動扣繳帳戶餘額不足所致，惟後續已於次月全額補繳完成，目前信用卡使用及繳款狀況均屬正常。";
+  else ct=tg+"近一年曾有未繳足信用卡最低應繳金額紀錄，據表示係因"+y1+"所致，惟後續已補繳完成，目前信用卡繳款情形均屬正常。";
+  L.push("("+($("k22").checked?3:2)+")信用卡繳款情形："+ct)}
+ L.push("");
+ var s4;
+ if(P.t=="cn")s4="本案申辦築巢優利貸購屋貸款，目前適用利率為年率"+rt+"%浮動計息。";
+ else if(P.t=="qa")s4="本案申辦「青年安心成家購屋優惠貸款3.0方案」，目前適用利率為年率"+rt+"%浮動計息。";
+ else if(P.t=="qa2")s4="本案甲項申辦「青年安心成家購屋優惠貸款3.0方案」，乙項申辦「青年安心成家購屋優惠貸款（"+T("sub")+"）」，目前兩項貸款適用利率均為年率"+rt+"%浮動計息。";
+ else if(P.t=="e"&&P.c=="一")s4="本案申辦「房屋輕鬆貸專案」第一類治家成長貸款（非循環性），目前適用年利率為"+rt+"%，採浮動計息"+etxt+"；惟依其他未限定用途之非購屋貸款（不含信用貸款）消費者利率底線規範，適用利率底線為"+T("flo")+"%。";
+ else if(P.t=="e")s4="本案申辦「房屋輕鬆貸專案」第"+P.c+"類治家成長貸款-非循環性，目前適用利率為年率"+rt+"%浮動計息"+(etxt||"")+"。";
+ else{var parts=[];if(di)parts.push(dit+"減"+di.toFixed(2));if(dl)parts.push((($("loct").value.trim())||"擔保品座落級距")+"減"+dl.toFixed(2));if(dr)parts.push("收支比"+Math.round(dr==0.18?200:dr==0.13?170:140)+"%以上減"+dr.toFixed(2));
+  if(FR){var cs2=[],am=[];if(di){cs2.push(dit);am.push(di.toFixed(2))}if(dl){cs2.push(($("loct").value.trim())||"擔保品座落級距");am.push(dl.toFixed(2))}if(dr){cs2.push("收支比"+Math.round(dr==0.18?200:dr==0.13?170:140)+"%以上");am.push(dr.toFixed(2))}var jn=function(a){return a.length>1?a.slice(0,-1).join("、")+"及"+a[a.length-1]:a[0]||""};s4="借款人向本行申請「理財循環性房貸優惠專案」（第"+P.c+"類），貸款額度新臺幣"+A+"仟元，期限"+Y+"年。目前第"+P.c+"類適用利率為年率"+(isFinite(base)?base.toFixed(3):"XX")+"%浮動計息"+(cs2.length?"，依"+jn(cs2)+"等條件，"+(am.length>1?"分別":"")+"得減碼"+jn(am)+"個百分點"+(am.length>1?"，合計最高減碼"+dsum.toFixed(2)+"個百分點":"")+"。":"。")}else s4="借款人向本行申請理財循環性房貸優惠專案(第"+P.c+"類)額度為新台幣"+A+"仟元，期限"+Y+"年。目前第"+P.c+"類適用利率為年率"+(isFinite(base)?base.toFixed(3):"XX")+"%浮動計息"+(parts.length?"，依條件最高可減碼"+dsum.toFixed(2)+"個百分點（"+parts.join("、")+"），故適用利率為"+rt+"%。":"。")}
+ if(FR)s4+="惟考量本案整體授信條件及利率核給原則，經綜合評估後，核予年利率"+FR+"%浮動計息。";L.push("4."+s4);L.push("");
+ L.push("5.其他：");L.push($("oth5").value.trim());
+ return PP(L.join("\n"))}
+ var txt=mk(false);ANON=mk(true);
+  setRep($("pv").checked?ANON:txt,AD($("pv").checked));
+ var pc=$("pchk"),pr=parseFloat(nn($("price").value)),pw="";
+ pc.className="pchk";pc.textContent="";
+ if(buy&&isFinite(pr)){var ss=0,ms=0;R.forEach(function(r){var v=parseFloat(nn(r.amt||""));if(isFinite(v))ss+=v;else ms++});
+  var tot=ss+(isFinite(amt)?amt:0),df=Math.round((pr-tot)*1000)/1000;
+  pc.className="pchk "+(df===0?"okb":"warn");
+  pc.textContent="自籌款合計 "+nz(ss)+" ＋ 銀行貸款 "+nz(amt)+" ＝ "+nz(tot)+" 仟元；"+(df===0?"與購屋價格相符 ✓":"與購屋價格 "+nz(pr)+" 仟元不符，"+(df>0?"尚差 ":"超出 ")+nz(Math.abs(df))+" 仟元")+(ms?"（有 "+ms+" 期金額未填）":"");
+  if(df!==0)pw="自籌款＋銀行貸款與購屋價格不符（"+(df>0?"尚差 ":"超出 ")+nz(Math.abs(df))+" 仟元）"}
+ var w=[],mc=(txt.match(/XX/g)||[]).length;if(pw)w.push(pw);if(mc)w.push("尚有 "+mc+" 處未填，報告中以「XX」顯示");
+ if(isFinite(cc.ratio)&&cc.ratio<100)w.push("收支比低於100%，請確認「尚具還款能力」語句");
+ if(gy>=yrs&&yrs>0)w.push("寬限期不得大於或等於期間");
+ if(m&&!isFinite(n("idx")))w.push("請輸入指標利率 I");
+ if(!m&&!$("rate").value.trim())w.push("請輸入適用利率");
+ if(e){if($("einc").value&&!di)w.push("年收入條件於第"+P.c+"類不適用減碼");if($("eloc").value&&!dl)w.push("擔保品座落條件於第"+P.c+"類不適用減碼");if(($("esav").checked||$("espc").checked)&&!dx)w.push("存款實績／特定專技於第"+P.c+"類不適用減碼");if(P.c=="一"&&dsum>0&&isFinite(cc.rate)&&isFinite(n("flo"))&&cc.rate<n("flo"))w.push("減碼後利率低於利率底線，請確認適用利率")}
+  w.push('<b>⚠ 地址已隱碼並標「（地址待修改）」，貼上後請記得改為真實地址</b>');
+  $("chk").innerHTML=w.join("<br>");
+ save()}
+
+function save(){if(NOSAVE)return;try{var o={f:{},R:R};[].forEach.call(document.querySelectorAll("[data-f]"),function(e){o.f[e.id]=e.type=="checkbox"?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(!o)return false;Object.keys(o.f).forEach(function(id){var e=$(id);if(!e)return;if(e.type=="checkbox")e.checked=!!o.f[id];else e.value=o.f[id]});R=o.R||[];return true}catch(e){return false}}
+function clr(){NOSAVE=true;try{[].forEach.call(document.querySelectorAll("[data-f]"),function(e){if(e.type=="checkbox")e.checked=true;else if(e.tagName=="SELECT")e.selectedIndex=e.id=="dloc"?2:0;else if(e.tagName!="TEXTAREA")e.value=e.defaultValue||""});$("oth5").value=$("oth5").defaultValue;$("ofin").value="無。";$("loct").value="高雄市A區";$("sub").value="育兒家庭";R=[newRow("簽約款"),newRow("完稅款",1)];defaults();drawR();gen()}finally{NOSAVE=false}try{localStorage.removeItem(KEY)}catch(e){}}
+function copyT(t,b,lab){function ok(){b.textContent="已複製";setTimeout(function(){b.textContent=lab},1500)}
+ function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,fb)}else fb()}
+function setRep(t,a){var h=esc(t);if(a&&a!="XX"){var e=esc(a);h=h.split(e).join('<b class="am">'+e+'</b>')}h=h.split("（姓名待修改）").join('<b class="am">（姓名待修改）</b>');$("rep").innerHTML=h}
+function copyR(){copyT(ANON,$("cp"),"複製（去個資化）")}
+function lastTxt(){var c=$("pv").checked;$("pv").checked=false;gen();var t=$("rep").textContent;$("pv").checked=c;gen();return t}
+function copyA(){copyT(ANON,$("cpa"),"去個資化複製")}
+
+$("addr").addEventListener("change",function(){gen()});
+document.addEventListener("input",function(e){var t=e.target;
+ if(t.dataset.r!=null){var ch=t.type=="checkbox";R[t.dataset.r][t.dataset.k]=ch?t.checked:t.value;if(ch)drawR();gen();return}
+ if(t.id=="prod"){var P=PR[+t.value];if(!P.m)$("rate").value=P.r}
+ gen()});
+var XG=[];
+function xgDraw(){var h="",RL=["配偶","父親","母親","哥哥","弟弟","姊姊","妹妹","其他"];XG.forEach(function(p,k){var E=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;")},f=function(key,lb,ty){return'<div><label>'+lb+'<input data-xg="'+k+'" data-k="'+key+'" '+(ty||"")+' value="'+E(p[key])+'"></label></div>'},sl=function(key,lb,o){return'<div><label>'+lb+'<select data-xg="'+k+'" data-k="'+key+'">'+o.map(function(x){return"<option"+(p[key]==x?" selected":"")+">"+x+"</option>"}).join("")+"</select></label></div>"};
+h+='<div class="comp"><div class="ch"><b>第'+(k+2)+'位</b></div><div class="g">'+sl("role","身分",["保證人","連帶借款人"])+sl("rel","關係",RL)+f("nm","姓名")+sl("sx","稱謂",["先生","小姐"])+f("by","民國出生年",'type="number"')+sl("ret","就業狀態",["在職","退休"])+f("emp","現職公司")+f("ttl","職稱")+f("ten","年資（年）")+f("lb","生活費（仟元/月）",'type="text" inputmode="decimal"')+f("sal","全年薪資（仟元）",'type="number"')+f("int","利息收入",'type="number"')+f("dv","股利收入",'type="number"')+f("oth","其他收入",'type="number"')+f("tax","應納稅額",'type="number"')+"</div></div>"});$("xgList").innerHTML=h;$("xgAdd").style.display=XG.length>=2?"none":"";$("xgDel").style.display=XG.length?"":"none"}
+function relPush(c){var g=c.g||[],K=function(v){var r=Math.round((+v||0)/1000);return r?String(r):""},rel=(c.rel&&c.rel.length)?c.rel:(((c.gu||"").trim()||g.slice(0,4).some(function(x){return+x>0}))?[{r:"保證人",rl:"配偶",n:(c.gu||"").trim(),i:g}]:[]);
+if(!rel.length){$("gon").value="無";XG=[];xgDraw();return false}
+var r0=rel[0],i0=r0.i||[];if(r0.rl)$("gon").value=r0.rl;else if($("gon").value=="無")$("gon").value="配偶";$("grole").value=r0.r||"保證人";if((r0.n||"").trim())$("gnm").value=r0.n.trim();$("gsal").value=K(i0[0]);$("gint").value=K(i0[1]);$("gdv").value=K(i0[2]);$("goth").value=K(i0[3]);$("gtax").value=K(i0[4]);
+XG=rel.slice(1).map(function(r,k){var i=r.i||[],o=XG[k]||{sx:"先生",by:"",ret:"在職",emp:"",ttl:"",ten:"",lb:"17"};o.role=r.r||"保證人";o.rel=r.rl||"配偶";if((r.n||"").trim())o.nm=r.n.trim();o.sal=K(i[0]);o.int=K(i[1]);o.dv=K(i[2]);o.oth=K(i[3]);o.tax=K(i[4]);return o});xgDraw();return true}
+window.relPush=relPush;
+document.addEventListener("input",function(e){var t=e.target;if(t.dataset&&t.dataset.xg!=null&&XG[+t.dataset.xg])XG[+t.dataset.xg][t.dataset.k]=t.value},true);
+$("xgAdd").onclick=function(){if(XG.length<2){if($("gon").value=="無")$("gon").value="配偶";XG.push({role:"保證人",rel:"配偶",nm:"",sx:"先生",by:"",ret:"在職",emp:"",ttl:"",ten:"",lb:"17",sal:"",int:"",dv:"",oth:"",tax:""});xgDraw();gen()}};
+$("xgDel").onclick=function(){XG.pop();xgDraw();gen()};
+if(window.clr){var _c=window.clr;window.clr=function(){XG=[];xgDraw();return _c.apply(this,arguments)}}
+xgDraw();
+initProd();
+if(load()){dd(false)}else{defaults();R=[newRow("簽約款"),newRow("完稅款",1)];pullAddr();$("amsg").textContent=""}
+drawR();gen();
+<\/script>
+</body>
+</html>
+</script>
+<script>
+
+const $=s=>document.querySelector(s),K='dsb-calc-v2',AB='ABC',p2=n=>String(n).padStart(2,'0'),sm=a=>a.reduce((x,y)=>x+(+y||0),0);
+const KEYS=['dsb-calc-v2','dsb-calc-v1','appraisal-v2','credit-v1'];let NS=0;
+const purge=()=>{[localStorage].forEach(st=>{try{KEYS.forEach(k=>st.removeItem(k))}catch(e){}})};
+const amask=a=>{a=String(a||'').trim();if(!a)return'';const m=a.match(/^((?:[一-龥]{2,3}[市縣])?(?:[一-龥]{1,3}區|[一-龥]{1,3}?[鄉鎮市]))/),h=m?m[1]:'',mk=d=>d.length==1?'x':d.length==2?d[0]+'x':d[0]+'x'.repeat(d.length-2)+d[d.length-1];let r=a.slice(h.length);r=r.replace(/([一-龥]{1,8}?)(路|街|大道)/,(s,n,u)=>(n.length==1?'x':n[0]+'x'.repeat(n.length-1))+u).replace(/[一二三四五六七八九十0-9]+段/,'x段').replace(/(?<![x0-9])([0-9]+)(?=巷|弄|號)/g,(s,d)=>mk(d)).replace(/之([0-9]+)/g,'之x');return h+r};
+const toDist=a=>{a=String(a||'').trim();const m=a.match(/^([一-龥]{2,3}[市縣](?:[一-龥]{1,3}區|[一-龥]{1,3}?[鄉鎮市]))/);return m?m[1]:a};
+const f=(x,d=0)=>(+x||0).toLocaleString('zh-TW',{maximumFractionDigits:d,minimumFractionDigits:d}),esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const today=()=>{const d=new Date();return`${d.getFullYear()-1911}/${p2(d.getMonth()+1)}/${p2(d.getDate())}`};
+const qa=()=>{const d=new Date();return`${d.getFullYear()-1911}年${d.getMonth()+1}月${d.getDate()}日起案`};
+const E=()=>({name:'',la:0,no:'1',addr:'',ft:'建坪',age:'',co:'',gu:'',date:today(),use:'購置',own:'無房',amt:0,yr:30,n:4,e:[0,0,0,0,17000],i:[0,0,0,0,0],g:[0,0,0,0,0],memo:qa(),prod:'A',cls:0,sp:0,tier:'auto',loc:0,dep:0,prof:0,low2:0,base:8,ltv:0.8,auto:1,ev:[0,1,2,3].map(j=>({p:0,a:0,pa:0,pp:0,l:'',pl:'',ag:'',fl:'',ld:0,mc:0,t:j<2?'real':'jp'})),me:{a:0,pa:0,pp:0,u:0,l:'',pl:'',ag:'',fl:'',buy:0,mc:0},pk:{a:0,p:0,l:'',src:-1,mc:0,dm:0},mech:'',rel:[]});
+let S={cur:3,cases:[E()]},SLV=null,SLR={max:0,cur:0};
+try{let x=JSON.parse(localStorage.getItem(K));if(x&&x.cases&&x.cases.length==1){x.cases=x.cases.map(c=>{c=Object.assign(E(),c);c.pk=Object.assign({a:0,p:0,l:'',src:-1},c.pk);if(!Array.isArray(c.rel))c.rel=[];if(!c.rel.length&&(String(c.gu||'').trim()||sm((c.g||[]).slice(0,4))>0))c.rel=[{r:'保證人',rl:'配偶',n:String(c.gu||'').trim(),i:(c.g||[0,0,0,0,0]).slice()}];delete c.id;delete c.tel;c.ev.forEach((e,j)=>{if(!e.t)e.t=j<2?'real':'jp'});return c});x.cur=3;S=x}}catch(e){}
+const KP='dsb-pre-v1',norm=c=>{const d=E();c=Object.assign(d,c);const q=E();c.ev=c.ev.map((e,j)=>Object.assign({},q.ev[j]||q.ev[0],e));c.me=Object.assign(q.me,c.me);c.pk=Object.assign(q.pk,c.pk);if(!Array.isArray(c.rel))c.rel=[];return c};
+let PRE={cur:E(),lib:[],id:null};try{const p=JSON.parse(localStorage.getItem(KP));if(p&&p.cur){PRE.cur=norm(p.cur);PRE.lib=(Array.isArray(p.lib)?p.lib:[]).sort((a,b)=>a.id-b.id);PRE.id=p.id||null}}catch(e){}
+const save=()=>{if(NS)return;try{localStorage.setItem(K,JSON.stringify(S));localStorage.setItem(KP,JSON.stringify(PRE))}catch(e){}},C=()=>S.cur==3?PRE.cur:S.cases[0],
+relSync=c=>{if(Array.isArray(c.rel))c.g=[0,1,2,3,4].map(j=>sm(c.rel.map(r=>(r.i||[])[j])))},
+relFix=c=>{const k=c.rel.filter(r=>sm((r.i||[]).slice(0,4))>0).length;if([17000,34000,51000,68000].includes(+c.e[4]))c.e[4]=17000*(1+k)},
+pkSync=c=>{const s=+c.pk.src,e=c.ev.slice(0,c.n)[s];if(s>=0&&e){c.pk.l=(e.l||'')+(e.pl?'／車位'+e.pl:'');c.pk.a=e.pa||0;c.pk.p=e.pp||0;c.pk.mc=e.mc?1:0}else if(s>=0)c.pk.src=-1},
+pkDom=c=>{const lk=+c.pk.src>=0;['pk.l','pk.a','pk.p'].forEach(k=>{const el=$('[data-k="'+k+'"]');if(el){el.readOnly=lk;el.title=lk?'由左側佐證自動帶入（選「獨立」可手動輸入）':'';if(lk&&document.activeElement!==el)el.value=get(k)||''}});const cm=$('[data-k="pk.mc"]');if(cm){cm.disabled=lk;if(lk)cm.checked=!!c.pk.mc}},get=(k,o=C())=>k.split('.').reduce((a,b)=>a[b],o);
+const AGF=k=>{const m=k.match(/^(ev\.\d|me)\.(ag|fl)$/);if(!m)return;const o=m[1].split('.').reduce((x,y)=>x[y],C()),a=o.ag,b=o.fl;o.l=(a?a+'年':'')+(a&&b?'/':'')+(b?(b=='透天'?'透天厝':b+'樓'):'');const el=$('[data-k="'+m[1]+'.l"]');if(el)el.value=o.l};
+const TT=k=>{if(!/^(me|ev\.\d)\.fl$/.test(k))return false;const o=k.slice(0,-3).split('.').reduce((x,y)=>x[y],C());if(o.fl==='透天'){o.pa=0;o.pp=0;o.pl='';o.mc=0;if(k=='me.fl'){const c=C();c.pk=Object.assign(c.pk,{a:0,p:0,l:'',src:-1,mc:0,dm:0})}}return true};
+const set=(k,v)=>{const a=k.split('.'),l=a.pop(),o=a.reduce((x,y)=>x[y],C());o[l]=typeof o[l]=='number'?(parseFloat(v)||0):v};
+const F=(k,l,u,t)=>`<label>${l}<span><input ${t?'type=text':'type=number step=any inputmode=decimal'} data-k="${k}" value="${esc(get(k)||'')}" placeholder="${t?'':0}">${u?`<i>${u}</i>`:''}</span></label>`;
+const Sel=(k,l,o)=>`<label>${l}<select data-k="${k}">${o.map(([v,t])=>`<option value="${v}"${String(get(k))==String(v)?' selected':''}>${t}</option>`).join('')}</select></label>`;
+const Ck=(k,l)=>`<label class=ck><input type=checkbox data-k="${k}"${get(k)?' checked':''}>${l}</label>`;
+const AGO=[['','—'],...Array.from({length:80},(_,i)=>[i+1,(i+1)+'年'])],FLO=[['','—'],['透天','透天厝'],...Array.from({length:100},(_,i)=>[i+1,(i+1)+'樓'])],PLO=[['','—'],...[1,2,3,4,5,6].map(i=>['B'+i,'B'+i])];
+const EL=['本次新案期金','本行舊案','他行貸款','信用卡分期','生活費'],IL=['薪資','利息','股利','其他','所得稅(扣除)'],BS={A:[2.345,2.989,3.239],B:[2.838,3.038,3.638],C:[2.185,2.275]};
+const pname=c=>c.prod=='A'?'輕鬆貸第'+(c.cls+1)+'類':c.prod=='B'?'理財循環第'+(c.cls+1)+'類':c.cls?'專案-青安':'專案-築巢';
+function calc0(c){
+ const mi=(sm(c.i.slice(0,4))-c.i[4]+sm(c.g.slice(0,4))-c.g[4])/12,ex=sm(c.e),r=ex>0?mi/ex*100:0,b=sm(c.i.slice(0,4))/1e4,tt=b+(+c.sp||0);
+ const at=b>=150||tt>=180?3:b>=100||tt>=160?2:b>=80||tt>=120?1:0,tier=c.tier=='auto'?at:+c.tier,cl=c.cls,g=c.use=='購置',P=c.prod,lc=+c.loc,base=BS[P][cl]||BS[P][0];
+ const rr=r>=250?.18:r>=200?.13:r>=160?.08:0;let rows=[];
+ if(P=='A')rows=[['用途',g?[.06,.15,.15][cl]:0],['年收入',[[0,0,0],g?[.02,.12,.12]:[0,.12,.12],g?[.04,.15,.15]:[.06,.17,.17],[.07,.2,.22]][tier][cl]],
+  ['擔保品',lc==1?(g?[[.08,.17,.17],[.1,.2,.2]]:[[0,.17,.12],[0,.17,.17]])[tier?1:0][cl]:lc==2?(g?[.04,.1,.1]:[0,0,.1])[cl]:lc==3?(g?[.02,.05,0]:[0,0,0])[cl]:0],
+  ['申貸成數低2成',g&&c.low2&&cl==0?.04:0],['收支比',rr],['存款實績',c.dep&&cl==1?.1:0],['特定專技',c.prof&&cl==1?.1:0]];
+ if(P=='B')rows=[['年收入',[0,.12,.17,.17][tier]],['擔保品',[0,.17,.1,.05][lc]],['收支比',r>=200?.18:r>=170?.13:r>=140?.08:0]];
+ const red=sm(rows.map(x=>x[1])),floor=P=='C'?0:g?2.55:2.4,raw=Math.round((base-red)*1e3)/1e3,rate=P=='C'?base:Math.max(floor,raw);
+ const th=c.own=='無房'?[180,160,140,120]:[200,180,160,140],nest=c.own=='無房'?[8.5,7.5,7,6.5,6]:[8,7.5,7,6.5,6];let ix=th.findIndex(x=>r>=x);if(ix<0)ix=4;
+ const nst=P=='C'&&cl==0&&(b>=50||(c.own=='無房'&&ix==0)),mx=nst?nest[ix]:c.base-[0,.5,1,1.5,2][ix];
+ const ev=c.ev.slice(0,c.n).map(e=>{const ba=e.a-e.pa,bp=e.p-e.pp,u=ba>0&&bp>0?bp/ba:0;return{ba,bp,u,k:Math.round(u*10)}}),ks=ev.map(x=>x.k).filter(x=>x>0),lo=Math.min(...ks),hi=Math.max(...ks);
+ const m=c.me,est=Math.round(m.a*m.u+m.pp*10),buy=g?m.buy:0,loan=(buy>0&&est>0?Math.min(est,buy):est)*c.ltv,pos=ks.length&&m.u>0?(m.u<lo?'低於區間':m.u>hi?'高於區間':'區間內'):'';
+ const w=[];if(ex<=0)w.push(['w','尚未輸入支出，收支比無法計算']);else if(r<100)w.push(['d','收支比低於 100%']);
+ if(c.ltv*10>mx+1e-9)w.push(['d',`申貸成數 ${f(c.ltv*10,1)}成 超過收支比對應上限 ${f(mx,1)}成`]);if(pos&&pos!='區間內')w.push(['w','本案估價單價'+pos]);
+ return{mi,ex,r,b,tier,rows,base,red,floor,raw,rate,mx,nst,ev,ks,lo,hi,est,buy,loan,pos,w,st:w.some(x=>x[0]=='d')?['d','需注意']:w.length?['w','留意']:['ok','正常']};
+}
+function calc(c){if(!(c.amt>0&&c.yr>0))return calc0(c);const c2={...c,e:[...c.e]},n=c.yr*12,P=c.amt*1e4;let R,pay=0;
+ for(let k=0;k<8;k++){c2.e[0]=pay;R=calc0(c2);const r=R.rate/1200,np=c.prod=='B'?P*r:(r?P*r/(1-Math.pow(1+r,-n)):P/n),ok=Math.abs(np-pay)<.5;pay=np;if(ok)break}
+ c2.e[0]=pay;R=calc0(c2);R.pay=pay;if(R.loan>0&&c.amt*10>R.loan+1e-9)R.w.push(['w',`預計貸款 ${f(c.amt)}萬 高於放款值 ${f(R.loan/10,1)}萬`]);
+ R.st=R.w.some(x=>x[0]=='d')?['d','需注意']:R.w.length?['w','留意']:['ok','正常'];return R}
+const TH=c=>c.own=='無房'?[180,160,140,120]:[200,180,160,140];
+const pbase=c=>{const m=c.me,est=Math.round(m.a*m.u+m.pp*10),buy=c.use=='購置'?m.buy:0;return buy>0&&est>0?Math.min(est,buy):est};
+const mxT=(c,ix)=>{const b=sm(c.i.slice(0,4))/1e4,nest=c.own=='無房'?[8.5,7.5,7,6.5,6]:[8,7.5,7,6.5,6];return c.prod=='C'&&c.cls==0&&(b>=50||(c.own=='無房'&&ix==0))?nest[ix]:c.base-[0,.5,1,1.5,2][ix]};
+const calcAt=(c,L,pb)=>calc({...c,yr:c.yr>0?c.yr:30,amt:L,ltv:pb>0?L*10/pb:c.ltv});
+const okAt=(c,L,pb)=>{if(L<=0)return true;const R=calcAt(c,L,pb);return R.ex>0&&R.r>=100&&(pb<=0||L*100/pb<=R.mx+1e-9)};
+function maxLoan(c){const pb=pbase(c);if(!(pb>0))return null;if(!okAt(c,1,pb))return{L:0,R:null,pb};let lo=0,hi=Math.ceil(pb/10);if(okAt(c,hi,pb))lo=hi;else while(hi-lo>1){const m=(lo+hi)>>1;okAt(c,m,pb)?lo=m:hi=m}return{L:lo,R:calcAt(c,lo,pb),pb}}
+function bound(c,thr,pb,M){const ok=L=>L<=0||calcAt(c,L,pb).r>=thr-1e-9;let lo=0,hi=M;if(ok(hi))return hi;while(hi-lo>1){const m=(lo+hi)>>1;ok(m)?lo=m:hi=m}return lo}
+const autoNest=c=>c.prod=='C'&&c.cls==0&&c.own=='無房';
+function autoFit(c){relSync(c);pkSync(c);if(c.use!='購置'){const p0=pbase(c);if(c.amt>0&&p0>0)c.ltv=Math.round(c.amt*10/p0*1e6)/1e6;return}if(![.85,.8,.75,.7,.65,.6,.55,.5].includes(c.ltv))c.ltv=.8;if(!c.auto)return;const pb=pbase(c);if(!(pb>0))return;if(!autoNest(c)&&c.ltv===.85&&c.base<8.5)c.ltv=.8;if(autoNest(c)){const R=calcAt(c,Math.round(pb*.85)/10,pb);c.ltv=R.r>=180&&R.mx>=8.5-1e-9?.85:.8}c.amt=Math.round(pb*c.ltv)/10}
+const syncAuto=c=>{const ea=$('[data-k="amt"]'),el=$('[data-k="ltv"]'),pu=c.use=='購置',on=pu&&c.auto&&pbase(c)>0;if(ea){ea.readOnly=!!on;ea.title=on?'自動帶入（取消勾選可手動輸入）':(pu?'':'增貸：請手動輸入預計貸款額度');if(on&&document.activeElement!==ea)ea.value=c.amt||''}if(el){[...el.options].forEach(o=>{if(o.dataset.dyn)o.remove()});if(![...el.options].some(o=>+o.value===c.ltv)){const o=new Option((Math.round(c.ltv*1000)/10)+'%',String(c.ltv));o.dataset.dyn=1;el.add(o,0)}el.value=String(c.ltv);el.disabled=!!((on&&autoNest(c))||!pu)}};
+function paintSW(c,ML){
+ const pb=pbase(c),th=TH(c),cur=+c.la>0?+c.la:(c.amt>0?c.amt:0),Lm=ML?ML.L:0,sl=$('#slv');if(!sl)return;
+ const M=Math.max(100,Math.ceil(Math.max(pb>0?pb/10:0,cur,Lm*1.25)/10)*10);
+ SLR={max:Lm,cur:Math.round(cur)};sl.max=M;
+ let sv=SLV!=null?SLV:(cur>0?cur:Lm);sv=Math.min(Math.max(0,Math.round(sv)),M);sl.value=sv;
+ $('#hs').innerHTML=ML?`最高可貸 <b>${f(Lm)} 萬</b>｜<b>${Lm>0?f(Lm*100/pb,2):'—'} 成</b>${Lm>0?`｜收支比 ${f(ML.R.r,2)}%`:''}`:'';
+ const Rs=sv>0?calcAt(c,sv,pb):null,okS=sv>0&&okAt(c,sv,pb);let msg,cls;
+ if(!Rs){msg='拖曳滑桿選擇貸款金額';cls='w ok'}
+ else if(okS){msg=`✔ 可貸：收支比 ${f(Rs.r,2)}%，成數上限 ${f(Rs.mx,1)} 成`+(pb>0?`，實貸 ${f(sv*100/pb,2)} 成`:'');cls='w ok'}
+ else if(Rs.r<100){msg=`△ 超限：收支比 ${f(Rs.r,2)}% 低於 100%`;cls='w d'}
+ else{msg=`△ 超限：收支比 ${f(Rs.r,2)}% 只適用 ${f(Rs.mx,1)} 成`+(pb>0?`，實貸 ${f(sv*100/pb,2)} 成超過`:'');cls='w d'}
+ if(pb<=0)msg+='（尚未輸入購價/估價，僅供收入面參考）';
+ $('#slr').innerHTML=`<div class=kpi style="margin-bottom:8px"><div><span>貸款金額</span><b>${f(sv)} 萬</b></div><div><span>實貸成數</span><b>${pb>0?f(sv*100/pb,2)+' 成':'—'}</b></div><div><span>收支比</span><b>${Rs?f(Rs.r,2)+'%':'—'}</b></div><div><span>適用利率</span><b>${Rs?f(Rs.rate,3)+'%':'—'}</b></div><div><span>月付金</span><b>${Rs?f(Rs.pay)+' 元':'—'}</b></div></div><div class="${cls}">${msg}</div>`;
+ const Bk=[...th.map(t=>bound(c,t,pb,M)),bound(c,100,pb,M)];let z='',pv=0,tr='';
+ Bk.forEach((b,k)=>{const lab=k<4?'≥'+th[k]+'%':'<'+th[3]+'%',mx=mxT(c,k);if(b>pv){z+=`<span class="z z${k}" style="left:${pv/M*100}%;width:${(b-pv)/M*100}%">${lab}<br>${f(mx,1)}成</span>`;tr+=`<tr><td>收支比 ${lab}</td><td>${f(pv)} ～ ${f(b)} 萬</td><td>${f(mx,1)} 成${pb>0?`（＝${f(pb*mx/100)} 萬）`:''}</td></tr>`}pv=Math.max(pv,b)});
+ if(pv<M)z+=`<span class="z zx" style="left:${pv/M*100}%;width:${(M-pv)/M*100}%">未達</span>`;
+ const gw=Math.min(Lm,M)/M*100;
+ $('#bars').innerHTML=`<div class=bw><div class="bar t">${z}</div><div class=bar style="margin-top:4px"><span class="z gr" style="left:0;width:${gw}%"></span><span class="z rd" style="left:${gw}%;width:${100-gw}%"></span></div><span class=mk style="left:${sv/M*100}%"></span>${cur>0?`<span class=ex style="left:${Math.min(cur,M)/M*100}%;transform:translateX(${Math.min(cur,M)/M>.7?"calc(-100% + .55em)":"-.55em"})">${Math.min(cur,M)/M>.7?"本案貸款金額▼":"▼本案貸款金額"}</span>`:''}</div><div class=tk><span>0</span><span>${f(M)} 萬</span></div>`;
+ $('#zl').innerHTML=`<table><tr><th>收支比級距</th><th>貸款金額範圍</th><th>成數上限（＝房價上限）</th></tr>${tr}</table>`;
+ const row=(a,b,k)=>`<div class=ln><span>${a}</span><b class="${k||''}">${b}</b></div>`;let w;
+ if(ML&&ML.L>0){
+  const Rm=ML.R,L=ML.L,ix=(q=>q<0?4:q)(th.findIndex(x=>Rm.r>=x)),t=ix<4?th[ix]:100,n=c.yr>0?c.yr*12:360,ir=Rm.rate/1200,pw=c.prod=='B'?10000*ir:(ir?10000*ir/(1-Math.pow(1+ir,-n)):10000/n);
+  const oth=Rm.ex-Rm.pay,mxE=Rm.mi*100/t,pm=mxE-oth,capI=pm/pw,mxc=Rm.mx,capP=pb*mxc/100,hasG=sm(c.g.slice(0,4))>0;
+  const okR=Rm.r>=t-1e-9,okM=L*100/pb<=mxc+1e-9,o1=!okAt(c,L+1,pb),bind=(L+1)*100/pb>mxc+1e-9?'房價（成數）':'收入（收支比）',all=okR&&okM&&o1;
+  w=`<div class="w ${all?'ok':'d'}">${all?`✔ 驗算通過：${f(L)} 萬可貸，再加 1 萬即超限`:'✘ 驗算異常，請檢查輸入'}</div><p class=note style="margin:0 0 6px">回推＝先算收入能撐多少，再與「購價/估價 × 成數上限」取小。</p>`+
+  row('採用級距',`收支比 ${ix<4?'≥':'<'}${ix<4?t:th[3]}%｜成數上限 ${f(mxc,1)} 成`)+
+  row('其他月支出',`舊案 ${f(c.e[1])}＋他行 ${f(c.e[2])}＋信用卡 ${f(c.e[3])}＋生活費 ${f(c.e[4])}${hasG?'（本人＋'+c.rel.filter(r=>sm((r.i||[]).slice(0,4))>0).length+'位有收入關係人，各17,000）':''} ＝ ${f(oth)} 元`)+
+  row('適用利率',`${f(Rm.rate,3)}%，${c.yr||30} 年（收支比越高減碼越多，已隨最高可貸重算）`)+
+  row('① 月支出上限＝月收入÷門檻',`${f(Rm.mi)} ÷ ${t}% ＝ ${f(mxE)} 元`)+
+  row('② 月付金上限＝①−其他月支出',`${f(mxE)} − ${f(oth)} ＝ ${f(pm)} 元`)+
+  row('③ 收入可貸＝②÷每萬月付金',`${f(pm)} ÷ ${f(pw,2)} ＝ ${f(capI,1)} 萬`)+
+  row('④ 房價上限＝購價/估價×成數',`${f(pb/10,1)} 萬 × ${f(mxc,1)} 成 ＝ ${f(capP,1)} 萬`)+
+  row('⑤ 取小並捨至萬',`${f(L)} 萬（${f(L*100/pb,2)} 成，卡${bind}）`)+
+  '<h3>代回檢核</h3>'+
+  row('⑥ 代回月付金／收支比',`${f(Rm.pay)} 元／${f(Rm.r,2)}% ${okR?'✔':'✘'}`,okR?'p':'x')+
+  row('⑦ 成數上限 ≥ 實貸成數',`${f(mxc,1)} vs ${f(L*100/pb,2)} 成 ${okM?'✔':'✘'}`,okM?'p':'x')+
+  row('⑧ 邊界：多貸 1 萬應不可貸',`${f(L+1)} 萬 → ${o1?'不可貸 ✔':'仍可貸 ✘'}`,o1?'p':'x');
+ }else w=pb>0?'<p class=note>收入不足，目前沒有可貸金額。</p>':'<p class=note>請先輸入購價與本案估價（④ 鑑價佐證），才能回推最高可貸。</p>';
+ $('#why').innerHTML=w}
+function view(){const c=C(),pre=S.cur==3,A=c.prod=='A',Cc=c.prod=='C',cl=Cc?[[0,'築巢(公教) 2.185%'],[1,'青安 2.275%']]:BS[c.prod].map((x,j)=>[j,`第${j+1}類 ${x}%`]);
+return`${pre?preBar():''}<section class="card top">${pre?'':F('no','NO.',0,1)+F('name','客戶姓名',0,1)+F('la','本案貸款金額','萬')}${pre?F('addr','物件地址（存入案件庫時自動隱碼）',0,1):F('addr','物件地址（完整地址，報告中自動隱碼）',0,1)}${Sel('ft','建/地',[['建坪','建坪'],['地坪','地坪']])}${F('age','屋齡(年)',0,1)}${pre?'':F('date','起案日(民國)',0,1)}${Sel('use','用途',[['購置','購置'],['增貸','增貸']])}${Sel('own','名下房產',[['無房','名下無房'],['有房','名下有房']])}${Sel('n','佐證數',[[4,'4 佐證'],[3,'3 佐證']])}</section>
+<section class=kpi id=kpi></section><div id=warn></div>${pre?'<section class=card id=pre></section>':''}
+<div class=dual><section class=card><h2>最高可貸・拖曳檢視<small>看收支比、成數上限怎麼隨貸款金額變動</small></h2><p class=note>金額越大 → 月付金越高 → 收支比越低 → 可適用成數越低。</p><div id=slr></div><input type=range id=slv min=0 max=100 step=1 value=0 aria-label="貸款金額(萬)"><div id=bars></div><div class="tb noexp"><button data-sl=max>跳到最高可貸</button><button data-sl=cur>跳到本案貸款金額</button></div><div id=zl class=ov></div><p class=note>色塊位置看「收入」：貸到該金額內，收支比才達該級門檻；色塊上的成數是資格上限。下排綠＝可貸、紅＝超限；白線＝目前拖曳位置。</p></section><section class=card><h2>怎麼回推最高可貸<small>收入面與房價面取小，再代回檢核</small></h2><div id=why></div></section></div>
+<div class=grid><section class=card><h2>① 收支比<small>月收入 ÷ 月支出</small></h2><h3>本次新案試算</h3>${F('amt','預計貸款額度','萬')}${c.use=='購置'?Ck('auto','購置件依購價/估價取低自動帶入額度與成數（築巢無房：收支比≥180%→8.5成，否則8成）'):'<p class=note>增貸件：預計貸款額度請手動輸入，成數依「額度 ÷ 估價」自動換算</p>'}${F('yr','貸款年期','年')}<h3>支出（月）</h3>${EL.map((l,j)=>j==0&&c.amt>0&&c.yr>0?`<label>本次新案${c.prod=='B'?'利息（理財循環：只繳息，自動）':'期金(自動)'}<span><b id=oP></b><i>元</i></span></label>`:F('e.'+j,l,'元')).join('')}<div class=sum>總計支出 <b id=oE></b></div>
+<h3>收入（年額）</h3><div class=rels><div><h4>本人</h4>${IL.map((l,j)=>F('i.'+j,l)).join('')}</div>${c.rel.map((r,k)=>`<div><h4>${esc(r.r)} ${k+1}</h4>${Sel(`rel.${k}.r`,'身分',[['保證人','保證人'],['連帶借款人','連帶借款人']])}${Sel(`rel.${k}.rl`,'關係',['配偶','父親','母親','哥哥','弟弟','姊姊','妹妹','其他'].map(x=>[x,x]))}${F(`rel.${k}.n`,'姓名',0,1)}${IL.map((l,j)=>F(`rel.${k}.i.${j}`,l)).join('')}</div>`).join('')}</div><div class="tb noexp" style="margin-top:6px">${c.rel.length<3?'<button data-act=reladd>＋新增保證人／連帶借款人</button>':''}${c.rel.length?'<button data-act=reldel>－移除最後一位</button>':''}<span class=note>可加至3位；收入併入月收入，生活費依有收入人數自動調整</span></div><div class=sum>總計收入(月) <b id=oI></b></div>
+<label>MEMO<textarea data-k=memo rows=3>${esc(c.memo)}</textarea></label></section>
+<section class=card><h2>② 利率試算<small>減碼單位：個百分點</small></h2>${Sel('prod','產品',[['A','A 輕鬆貸'],['B','B 理財循環'],['C','C 專案']])}${Sel('cls','類別',cl)}
+${Cc?'<p class=note>專案利率固定，不適用減碼與利率底線。</p>':F('sp','配偶年收入','萬')+Sel('tier','年收入級距',[['auto','自動（依收入表）'],[0,'未達 80／120萬'],[1,'≥80／合計120萬'],[2,'≥100／合計160萬'],[3,'≥150／合計180萬']])+Sel('loc','擔保品座落',[[0,'其他／無'],[1,'台北市、新北市A區'],[2,'桃竹中南高 A區'],[3,'其他縣市A區、新北B區']])+(A?Ck('low2','申貸成數低於本行規定2成(含)以上')+Ck('dep','存款實績≥200萬（第2類）')+Ck('prof','特定專技人員（第2類）'):'')}
+<div id=rt></div>${Sel('base','本行規定成數(基準)',[8.5,8,7.5,7,6.5,6,5.5,5].map(x=>[x,x+'成']))}</section>
+<section class="card noexp noprint"><h2>③ 分析圖表<small>僅供檢視，不列入報告</small></h2><div id=cht></div></section></div>
+<section class=card><h2>④ 鑑價佐證<small>總價／車位價：萬　面積：坪　單價：仟/坪</small></h2><div class=evg>
+${c.ev.slice(0,c.n).map((e,j)=>`<div class=ev><h4>佐證${j+1}</h4>${Sel(`ev.${j}.t`,'來源',[['real','實價登錄'],['jp','聯徵鑑價']])}${F(`ev.${j}.l`,'屋齡/樓層（由下方選單自動帶入）',0,1)}${e.t=='jp'?F(`ev.${j}.ag`,'屋齡(年)（聯徵：手動輸入）','年'):Sel(`ev.${j}.ag`,'屋齡(年)',AGO)}${Sel(`ev.${j}.fl`,'所在樓層',FLO)}${F(`ev.${j}.ld`,'土地面積','坪')}${F(`ev.${j}.a`,'總面積','坪')}${e.fl==='透天'?'':F(`ev.${j}.pa`,'車位面積','坪')}<label>建物面積（自動＝總面積－車位面積）<span><b id=evba${j}>—</b><i>坪</i></span></label>${F(`ev.${j}.p`,'總價','萬')}${e.fl==='透天'?'':F(`ev.${j}.pp`,'車位價格','萬')+Sel(`ev.${j}.pl`,'車位樓層',PLO)+Ck(`ev.${j}.mc`,'機械車位')}<div class=res id=ev${j}></div></div>`).join('')}
+<div class="ev me"><h4>本案</h4>${F('me.l','屋齡/樓層（由下方選單自動帶入）',0,1)}${Sel('me.ag','屋齡(年)',AGO)}${Sel('me.fl','所在樓層',FLO)}${F('me.a','建物面積','坪')}${c.me.fl==='透天'?'':F('me.pa','車位面積','坪')+F('me.pp','車位價格','萬')+Sel('me.pl','車位樓層',PLO)+Ck('me.mc','機械車位')}${F('me.u','本案估價','仟/坪')}${c.use=='購置'?F('me.buy','購價','仟'):''}${Sel('ltv','貸款成數',([.85,.8,.75,.7,.65,.6,.55,.5].includes(c.ltv)?[.85,.8,.75,.7,.65,.6,.55,.5]:[c.ltv,.85,.8,.75,.7,.65,.6,.55,.5].sort((a,b)=>b-a)).map(x=>[x,(Math.round(x*1000)/10)+'%']))}</div>
+${c.me.fl==='透天'?'':`<div class=ev><h4>車位佐證</h4>${Sel('pk.src','資料來源',[[-1,'獨立車位佐證（手動輸入）'],...c.ev.slice(0,c.n).map((e,j)=>[j,'帶入佐證'+(j+1)+'的車位'])])}${F('pk.l','屋齡/樓層',0,1)}${F('pk.a','面積','坪')}${F('pk.p','價格','萬')}${F('pk.dm','距離本案（勘估報告車位參考用）','公尺')}${Ck('pk.mc','機械車位')}${F('mech','機械佐證(文字)',0,1)}</div>`}</div>
+<div class=res2 id=ares></div><div id=ana></div><details><summary>文字版估價分析說明（可複製）</summary><textarea id=desc readonly rows=14></textarea></details></section>`}
+function descText(c,R){const m=c.me,nn='一二三四',L=[],sg=x=>(x>=0?'+':'')+f(x,1)+'%',pc=(a,b)=>b>0?sg((a-b)/b*100):'—';
+const avg=R.ks.length?sm(R.ks)/R.ks.length:0,sk=[...R.ks].sort((a,b)=>a-b),md=sk.length?(sk.length%2?sk[(sk.length-1)/2]:(sk[sk.length/2-1]+sk[sk.length/2])/2):0;
+const pu=(a,p)=>a>0&&p>0?`，約 ${f(p/a,1)} 萬/坪`:'';
+L.push('【一、佐證案例】');
+c.ev.slice(0,c.n).forEach((e,j)=>{const x=R.ev[j];L.push(`佐證${nn[j]}：${e.l||'—'}｜總價 ${f(e.p)} 萬／總面積 ${f(e.a,2)} 坪｜車位 ${f(e.pa,2)} 坪 ${f(e.pp)} 萬（車位樓層 ${e.pl||'—'}${pu(e.pa,e.pp)}）`+(x.u?`\n　→ 扣除車位後建物 ${f(x.ba,2)} 坪／${f(x.bp)} 萬，單坪 ${f(x.u,2)} 萬 ＝ ${x.k} 仟/坪`:'\n　→ 資料不足，無法換算單價'))});
+L.push('','【二、車位與機械佐證】',`車位佐證：${c.pk.l||'—'}｜${f(c.pk.a,2)} 坪 ${f(c.pk.p)} 萬${pu(c.pk.a,c.pk.p)}${c.pk.mc?'（機械車位）':''}`,`機械佐證：${c.mech||'—'}`);
+L.push('','【三、本案物件】',`${m.l||'—'}｜建物 ${f(m.a,2)} 坪，本案估價單價 ${f(m.u)} 仟/坪｜車位 ${f(m.pa,2)} 坪 ${f(m.pp)} 萬（車位樓層 ${m.pl||'—'}${pu(m.pa,m.pp)}）｜總面積 ${f(m.a+m.pa,2)} 坪`);
+L.push('','【四、估價分析：本案與佐證評比】');
+if(!R.ks.length)L.push('佐證資料不足，尚無法與本案評比。');
+else{L.push(`佐證單價區間 ${R.lo}～${R.hi} 仟/坪（${R.ks.length} 筆），平均 ${f(avg,1)}、中位數 ${f(md,1)} 仟/坪。`);
+ if(m.u>0){L.push(`本案單價 ${f(m.u)} 仟/坪，${R.pos=='區間內'?'位於佐證區間內':R.pos.replace('區間','佐證區間')}；較平均 ${pc(m.u,avg)}、較中位數 ${pc(m.u,md)}、較區間上緣 ${pc(m.u,R.hi)}、較下緣 ${pc(m.u,R.lo)}。`);
+ c.ev.slice(0,c.n).forEach((e,j)=>{const x=R.ev[j];if(x.u)L.push(`　與佐證${nn[j]}（${e.l||'—'}，${x.k} 仟/坪）相比：${pc(m.u,x.k)}`)})}
+ else L.push('本案尚未填入估價單價。');
+ L.push(`屋齡／樓層對照：本案 ${m.l||'—'}；佐證 ${c.ev.slice(0,c.n).map((e,j)=>nn[j]+' '+(e.l||'—')).join('、')}。`);
+ const pks=c.ev.slice(0,c.n).filter(e=>e.pa>0&&e.pp>0).map(e=>e.pp/e.pa);
+ if(m.pa>0&&m.pp>0){const mp=m.pp/m.pa;L.push(`車位比較：本案車位 ${f(mp,1)} 萬/坪（樓層 ${m.pl||'—'}）`+(pks.length?`，佐證車位平均 ${f(sm(pks)/pks.length,1)} 萬/坪（${pc(mp,sm(pks)/pks.length)}）。`:'；佐證無車位單價可比。'))}}
+L.push('','【五、估價結論】');
+L.push(`本案估價 ＝ 建物 ${f(m.a,2)} 坪 × ${f(m.u)} 仟/坪 ＋ 車位 ${f(m.pp)} 萬 ＝ ${f(R.est)} 仟（${f(R.est/10,1)} 萬）。`);
+if(R.buy>0)L.push(`購價 ${f(R.buy)} 仟，${R.buy>R.est?'高':'低'}於估價 ${f(Math.abs(R.buy-R.est))} 仟（${pc(R.buy,R.est)}），放款值以較低者計。`);
+L.push(`貸款成數 ${f(c.ltv*100)}%，放款值 ${f(R.loan)} 仟（${f(R.loan/10,1)} 萬）。`);
+L.push(R.pos=='區間內'?'評語：本案單價落於佐證區間內，估價尚屬合理。':R.pos=='高於區間'?`評語：本案單價高於佐證區間上緣 ${pc(m.u,R.hi)}，建議補充加成因素（屋況、樓層、景觀等）或下修估價。`:R.pos=='低於區間'?`評語：本案單價低於佐證區間下緣 ${f(Math.abs((m.u-R.lo)/R.lo*100),1)}%，估價偏保守。`:'評語：資料不足，請補齊佐證與本案單價。');
+return L.join('\n')}
+function anaPaint(c,R){
+ const m=c.me,ev=c.ev.slice(0,c.n),nn='一二三四',E=R.ev,pu=(a,p)=>a>0&&p>0?p/a:0,el=$('#ana');if(!el)return;
+ const C0=ev.map((e,j)=>({h:'佐證'+nn[j],l:e.l,pl:e.pl,t:e.p,ta:e.a,ba:E[j].ba,bp:E[j].bp,u:E[j].k,pa:e.pa,pp:e.pp,pu:pu(e.pa,e.pp)}));
+ const me={h:'本案',l:m.l,pl:m.pl,t:R.est/10,ta:m.a+m.pa,ba:m.a,bp:m.a*m.u/10,u:m.u,pa:m.pa,pp:m.pp,pu:pu(m.pa,m.pp)};
+ const av=k=>{const v=C0.map(x=>x[k]).filter(x=>x>0);return v.length?sm(v)/v.length:0};
+ const dp=(a,b)=>b>0&&a>0?(a-b)/b*100:null,dc=v=>v==null?'—':`<span class="${Math.abs(v)>=10?'dw':'dg'}">${v>=0?'+':''}${f(v,1)}%</span>`;
+ const RW=[['屋齡／樓層','l',0,1],['車位樓層','pl',0,1],['總價（萬）','t',0],['總面積（坪）','ta',2],['建物面積（坪）','ba',2],['建物價（萬）','bp',0],['建物單價（仟/坪）','u',0,0,1],['車位面積（坪）','pa',2],['車位價（萬）','pp',0],['車位單價（萬/坪）','pu',1,0,1]];
+ const cell=(x,k,d,t)=>t?esc(x[k]||'—'):(x[k]>0?f(x[k],d):'—');
+ let tb=`<table class=cmp><tr><th>項目</th>${C0.map(x=>`<th>${x.h}</th>`).join('')}<th>佐證平均</th><th>本案</th></tr>`;
+ RW.forEach(([l,k,d,t,key])=>{tb+=`<tr class="${key?'kr':''}"><td>${l}</td>${C0.map(x=>`<td>${cell(x,k,d,t)}</td>`).join('')}<td class=av>${t?'':av(k)>0?f(av(k),d):'—'}</td><td>${cell(me,k,d,t)}</td></tr>`;
+  if(key)tb+=`<tr class=df><td>　本案較佐證</td>${C0.map(x=>`<td>${dc(dp(me[k],x[k]))}</td>`).join('')}<td>${dc(dp(me[k],av(k)))}</td><td>—</td></tr>`});
+ tb+='</table>';
+ const dot=(it,lo,hi,a0,d)=>{const r=it.filter(x=>x.v>0);if(r.length<2||!(a0>0))return'<p class=note>資料不足，無法繪圖</p>';
+  const vs=r.map(x=>x.v).concat(lo,hi),mn=Math.min(...vs),mx=Math.max(...vs),pd=(mx-mn||mx)*.12,a=mn-pd,b=mx+pd,X=x=>86+(x-a)/(b-a)*430,H=r.length*30+36;
+  let q=`<svg viewBox="0 0 600 ${H}" width="100%" role=img><rect class=sband x=${X(lo)} y=8 width=${Math.max(2,X(hi)-X(lo))} height=${H-34} rx=4 /><line class=savg x1=${X(a0)} x2=${X(a0)} y1=4 y2=${H-24} /><text class=st x=${X(a0)} y=${H-8} text-anchor=middle>平均 ${f(a0,d)}</text>`;
+  r.forEach((x,i)=>{const y=24+i*30;q+=`<line class=sg x1=86 x2=526 y1=${y} y2=${y} /><text class=st x=80 y=${y+4} text-anchor=end>${x.l}</text><circle class="${x.me?'sme':'sdt'}" cx=${X(x.v)} cy=${y} r=${x.me?8:6} /><text class="st${x.me?' sb2':''}" x=${X(x.v)+13} y=${y+4}>${f(x.v,d)}</text>`});return q+'</svg>'};
+ const I1=[...C0.map(x=>({l:x.h,v:x.u})),{l:'本案',v:m.u,me:1}],I2=[...C0.map(x=>({l:x.h,v:x.pu})),{l:'本案',v:me.pu,me:1}],pv=C0.map(x=>x.pu).filter(x=>x>0);
+ const a1=av('u'),dv=dp(m.u,a1),ok=R.pos=='區間內';
+ const bn=!R.ks.length?['w w','佐證資料不足，尚無法與本案評比']:!(m.u>0)?['w w','本案尚未填入估價單價']:[ok?'w ok':'w w',`本案單價 ${f(m.u)} 仟/坪｜佐證區間 ${R.lo}～${R.hi}｜平均 ${f(a1,1)}｜較平均 ${dv>=0?'+':''}${f(dv,1)}%｜${ok?'落於區間內，估價尚屬合理':R.pos=='高於區間'?'高於區間上緣，建議補充加成因素或下修':'低於區間下緣，估價偏保守'}`];
+ el.innerHTML=`<div class="${bn[0]}">${bn[1]}</div><div class=ov>${tb}</div><div class=chs><div><h4>建物單價比較（仟/坪）<small>綠帶＝佐證區間，虛線＝平均</small></h4>${dot(I1,R.lo,R.hi,a1,0)}</div><div><h4>車位單價比較（萬/坪）<small>綠帶＝佐證區間，虛線＝平均</small></h4>${pv.length?dot(I2,Math.min(...pv),Math.max(...pv),sm(pv)/pv.length,1):'<p class=note>資料不足，無法繪圖</p>'}</div></div>`}
+function chtPaint(c,R,ML){const el=$('#cht');if(!el)return;
+ const m=c.me,ev=c.ev.slice(0,c.n),nn='一二三四',E=R.ev;
+ const A=[...ev.map((e,j)=>({l:'佐證'+nn[j],v:E[j].k||0})),{l:'本案',v:m.u||0,me:1}].filter(x=>x.v>0||x.me);
+ let c1;const ks=A.filter(x=>!x.me&&x.v>0);
+ if(!ks.length||!(m.u>0))c1='<p>資料不足：請填入佐證資料與本案估價單價。</p>';
+ else{const mx=Math.max(...A.map(x=>x.v),R.hi)*1.15,H=190,B=150,W=Math.min(70,Math.floor(420/A.length)-12),Y=v=>B-v/mx*(B-14),step=Math.floor(420/A.length),avg=sm(ks.map(x=>x.v))/ks.length;
+  let q=`<svg viewBox="0 0 480 ${H+22}" width="100%" role=img><rect class=sband x=50 y=${Y(R.hi)} width=420 height=${Math.max(2,Y(R.lo)-Y(R.hi))} rx=3 /><line class=savg x1=50 x2=470 y1=${Y(avg)} y2=${Y(avg)} /><text class=cx x=52 y=${Y(avg)-3}>平均 ${f(avg,1)}</text><line class=sg x1=50 x2=470 y1=${B} y2=${B} />`;
+  A.forEach((x,i)=>{const cx=50+step*i+step/2,y=Y(x.v);q+=`<rect class="cb${x.me?' me':''}" x=${cx-W/2} y=${y} width=${W} height=${B-y} rx=3 /><text class=cv x=${cx} y=${y-4} text-anchor=middle>${f(x.v)}</text><text class=cx x=${cx} y=${B+14} text-anchor=middle>${x.l}</text>`});
+  q+='</svg>';const dv=(m.u-avg)/avg*100;
+  c1=q+`<p>綠帶＝佐證單價區間 ${R.lo}～${R.hi}，虛線＝平均。本案 ${f(m.u)} 仟/坪，較平均 ${dv>=0?'+':''}${f(dv,1)}%，${R.pos=='區間內'?'落於區間內':R.pos}。</p>`}
+ const mi=R.mi||0,ex=R.ex||0,pay=R.pay||0,est=R.est||0,buy=R.buy||0,loan=R.loan||0,ap=(c.amt||0)*10,mxL=ML&&ML.L>0?ML.L*10:0;
+ const bars=(rows,unit)=>{const mx=Math.max(...rows.map(r=>r.v),1)*1.2,H=rows.length*34+8;let q=`<svg viewBox="0 0 480 ${H}" width="100%" role=img>`;
+  rows.forEach((r,i)=>{const y=6+i*34,w=Math.max(2,r.v/mx*300);q+=`<text class=cx x=96 y=${y+16} text-anchor=end>${r.l}</text>`;
+   if(r.s){let x0=100;r.s.forEach(p=>{const ww=Math.max(0,p.v/mx*300);q+=`<rect class="cb ${p.k}" x=${x0} y=${y} width=${ww} height=22 />`;x0+=ww})}else q+=`<rect class="cb ${r.k||''}" x=100 y=${y} width=${w} height=22 rx=3 />`;
+   q+=`<text class=cv x=${104+(r.s?r.s.reduce((a,p)=>a+p.v,0)/mx*300:w)} y=${y+16}>${f(r.v)}</text>`});return q+'</svg>'};
+ let c2='';
+ if(!(mi>0)&&!(est>0)&&!(buy>0))c2='<p>資料不足：請填入收入、購價或估價。</p>';
+ else{
+  if(mi>0||ex>0){c2+='<h5>資力：月收入 vs 月支出（元）</h5>'+bars([{l:'月收入',v:mi,k:'ok'},{l:'月支出',v:ex,s:[{v:pay,k:'me'},{v:Math.max(0,ex-pay),k:''}]}])+`<p>藍＝本案每月${c.prod=='B'?'利息':'期金'} ${f(pay)}，灰＝其他支出。收支比 ${R.ex>0?f(R.r,1)+'%':'—'}，最高成數 ${f(R.mx,1)} 成。</p>`}
+  const vr=[];if(est>0)vr.push({l:'本案估價',v:est,k:'in'});if(buy>0)vr.push({l:'購價',v:buy,k:'in'});if(loan>0)vr.push({l:'放款值',v:loan,k:'ok'});if(mxL>0)vr.push({l:'最高可貸',v:mxL,k:'ok'});if(ap>0)vr.push({l:'申貸額度',v:ap,k:'me'});
+  if(vr.length)c2+='<h5>資值：估價、購價與貸款額度（仟元）</h5>'+bars(vr)+`<p>放款值以估價與購價較低者計${loan>0&&ap>0?`；申貸額度佔放款值 ${f(ap/loan*100,1)}%`:''}。</p>`}
+ el.innerHTML=`<div class=chc><h4>佐證資料與本案分析圖<small>建物單價（仟/坪）</small></h4>${c1}</div><div class=chc><h4>本案客戶資值分析比較圖<small>資力與資值</small></h4>${c2}</div>`}
+function paint(){const c=C();autoFit(c);save();const R=calc(c),m=c.me,ML=maxLoan(c);tabs();syncAuto(c);
+ $('#oE').textContent=f(R.ex)+' 元';if($('#oP'))$('#oP').textContent=f(R.pay);$('#oI').textContent=f(R.mi)+' 元';
+ $('#kpi').innerHTML=[['最高可貸金額',ML?f(ML.L)+' 萬':'需購價/估價'],['可貸成數',ML&&ML.L>0?f(ML.L*100/ML.pb,2)+' 成':'—'],['收支比',R.ex>0?f(R.r,1)+'%':'—'],['月收入',f(R.mi)],['月支出',f(R.ex)],['最高成數',f(R.mx,1)+'成'+(R.nst?'(築巢)':'')],['適用利率',f(R.rate,3)+'%'],['估價區間(仟/坪)',R.ks.length?R.lo+' – '+R.hi:'—'],['本案估價(仟)',f(R.est)],['放款值(仟)',f(R.loan)]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('');
+ $('#warn').innerHTML=(R.w.length?R.w:[['ok','各項檢核正常']]).map(([k,t])=>`<div class="w ${k}">${t}</div>`).join('');
+ const d=x=>x?'-'+f(x,2):'—';
+ $('#rt').innerHTML=`<table><tr><td>利率基礎</td><td>${f(R.base,3)}%</td></tr>${R.rows.map(([l,x])=>`<tr><td>${l}</td><td>${d(x)}</td></tr>`).join('')}${c.prod=='C'?'':`<tr><td>減碼後</td><td>${f(R.raw,3)}%</td></tr><tr><td>利率底線(${c.use=='購置'?'購屋':'增貸'})</td><td>${f(R.floor,3)}%</td></tr>`}<tr class=tot><td>適用利率</td><td>${f(R.rate,3)}%</td></tr></table>`;
+ R.ev.forEach((x,j)=>{const e=$('#ev'+j),bb=$('#evba'+j);if(bb)bb.textContent=x.ba>0?f(x.ba,2):'—';if(e)e.textContent=x.u?`建物 ${f(x.ba,2)}坪／${f(x.bp)}萬 → 單坪 ${f(x.u,2)}萬 = ${x.k}仟`:''});
+ $('#ares').innerHTML=[['估價區間(仟/坪)',R.ks.length?R.lo+' – '+R.hi:'—'],['本案單價位置',R.pos||'—'],['本案總面積',f(m.a+m.pa,2)+' 坪'],['本案估價',f(R.est)+' 仟 ／ '+f(R.est/10,1)+' 萬'],['購價',R.buy?f(R.buy)+' 仟':'—'],['放款值',f(R.loan)+' 仟 ／ '+f(R.loan/10,1)+' 萬']].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('');
+ paintSW(c,ML);anaPaint(c,R);chtPaint(c,R,ML);$('#desc').value=descText(c,R);pkDom(c);if(S.cur==3)$('#pre').innerHTML=verdict(c,R,ML);
+}
+function over(){S.cases.forEach(autoFit);const R=S.cases.map(calc),L=[['案件／客戶',(c)=>c.name||'—'],['日期',c=>c.date],['用途／房產',c=>c.use+'／名下'+c.own],['產品類別',pname],['月收入',(c,r)=>f(r.mi)],['月支出',(c,r)=>f(r.ex)],['收支比',(c,r)=>r.ex>0?f(r.r,1)+'%':'—'],['最高成數',(c,r)=>f(r.mx,1)+'成'],['最高可貸金額(萬)',c=>{const m=maxLoan(c);return m?f(m.L)+(m.L>0?'（'+f(m.L*100/m.pb,2)+'成）':''):'—'}],['申貸成數',c=>f(c.ltv*10,1)+'成'],['適用利率',(c,r)=>f(r.rate,3)+'%'],['預計貸款(萬)／年期',c=>c.amt?f(c.amt)+'／'+c.yr+'年':'—'],['本次新案期金(元)',(c,r)=>f(r.pay||c.e[0])],['佐證數',c=>c.n],['估價區間(仟/坪)',(c,r)=>r.ks.length?r.lo+' – '+r.hi:'—'],['本案單價(仟/坪)',c=>f(c.me.u)],['單價位置',(c,r)=>r.pos||'—'],['本案估價(仟)',(c,r)=>f(r.est)],['購價(仟)',(c,r)=>r.buy?f(r.buy):'—'],['放款值(仟)',(c,r)=>f(r.loan)],['放款值(萬)',(c,r)=>f(r.loan/10,1)],['狀態',(c,r)=>`<span class="w ${r.st[0]}">${r.st[1]}${r.w.length?'：'+r.w.map(x=>x[1]).join('；'):''}</span>`]];
+ return`<section class="card ov"><h2>一覽總表<small>收入／利率／鑑價 · 點案件名稱切換</small></h2><table><tr><th></th>${S.cases.map((c,i)=>`<th><button data-go=${i}>案件${AB[i]}</button></th>`).join('')}</tr>${L.map(([l,fn])=>`<tr><td>${l}</td>${S.cases.map((c,i)=>`<td>${fn(c,R[i])}</td>`).join('')}</tr>`).join('')}</table></section>`}
+const TN=[[3,'Pre-screen'],[0,'Infohubs'],[1,'Appraisal'],[2,'Credit']];function tabs(){$('#tabs').innerHTML=TN.map(([i,n])=>`<button data-tab=${i} class="${S.cur==i?'on':''}">${n}</button>`).join('')}
+const FR=[null,$('#f1'),$('#f2')],TP=id=>document.getElementById(id).textContent.replace(/<\\\/script/g,'</script');
+FR[1].srcdoc=TP('tpl1');FR[2].srcdoc=TP('tpl2');
+function fit(){const h=document.querySelector('header').offsetHeight;FR.forEach(f=>{if(f)f.style.height=Math.max(300,innerHeight-h-8)+'px'})}
+addEventListener('resize',fit);
+function render(){tabs();$('#clr').style.display=S.cur==3?'none':'';const on=S.cur==0||S.cur==3;$('#app').style.display=on?'':'none';FR.forEach((f,i)=>{if(f)f.style.display=S.cur==i?'block':'none'});
+ if(on){$('#app').innerHTML=view();paint();if(S.cur==3)libPaint()}else{$('#hs').innerHTML='';fit();S.cur==1?pushA():pushC()}}
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;set(k,t.type=='checkbox'?(t.checked?1:0):t.value);AGF(k);const tt=TT(k);const c=C();SLV=null;if(/^rel\.\d\.i\.[0-3]$/.test(k)){relSync(c);relFix(c);const el=$('[data-k="e.4"]');if(el)el.value=c.e[4]||''}if(c.prod=='C'&&c.cls>1)c.cls=0;save();(tt||['prod','use','n'].includes(k)||/^rel\.\d\.r$/.test(k)||/^ev\.\d\.t$/.test(k))?render():paint()});
+const arm=(t,l,fn)=>{if(t._a){clearTimeout(t._a);t._a=0;t.textContent=t._o;t.classList.remove('arm');fn();return}t._o=t.textContent;t.textContent=l;t.classList.add('arm');t._a=setTimeout(()=>{t._a=0;t.textContent=t._o;t.classList.remove('arm')},3000)};
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.tab!=null||d.go!=null){S.cur=+(d.tab??d.go);save();render()}
+ else if(d.act=='clr')arm(t,'再按一次確認',()=>{wipeAll();const o=t._o;t.textContent='已清空 ✓';setTimeout(()=>{t.textContent=o},1500)});
+ else if(d.act=='clrall')arm(t,'再按一次確認',()=>{wipeAll()});
+ else if(d.sl){SLV=d.sl=='max'?SLR.max:SLR.cur;paint()}
+ else if(d.act&&ACT[d.act])ACT[d.act](t,d)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.k=='addr'&&S.cur==99){const v=toDist(t.value);if(v!==t.value)t.value=v;set('addr',v);save()}});
+document.addEventListener('input',e=>{if(e.target.id=='slv'){SLV=+e.target.value;paint()}});
+function wipeAll(){NS=1;try{S.cases=[E()];S.cur=0;SLV=null;[1,2].forEach(i=>{try{FR[i].contentWindow.clr()}catch(x){}});render()}catch(x){console.error(x)}finally{purge();NS=0}}
+function pushA(){const w=FR[1].contentWindow;if(!w||!w.run||!w.RULES)return;try{
+ const c=C();autoFit(c);const R=calc(c),m=c.me,g=c.use=='購置',np=!(m.pa>0||m.pp>0),L=c.ev.slice(0,c.n).filter(e=>e.p>0&&e.a>0),sf=(id,v)=>w.setF(id,v==null?'':String(v));
+ if(c.addr)sf('addr',c.addr);
+ sf('area',m.a||'');sf('pa',np?'':m.pa||'');sf('pv',np||!m.pp?'':Math.round(m.pp*10));sf('hasPk',np?'無車位':'有車位');if(!np)sf('pkt',m.mc?'坡道機械車位':'坡道平面車位');sf('buy',g&&m.buy?m.buy:'');
+ w.$('unit').value=m.u||'';w.$('ratio').value=R.ex>0?Math.floor(R.r):'';
+ w.$('own').value=w.OWN[g?(c.own=='無房'?0:1):2];
+ if(!g&&c.prod=='A')w.$('eloan').value='房屋輕鬆貸第'+'一二三'[c.cls]+'類';if(!g&&c.prod=='B')w.$('eloan').value='個人理財循環性房貸優惠專案－第'+'一二三'[c.cls]+'類';
+ const pl=(!g||c.prod!='C')?4:(c.cls?1:0);w.RULES[pl].b=Math.round(c.base*10);w.$('plan').value=String(pl);w.$('plan').dispatchEvent(new w.Event('change'));
+ while(w.C.length<L.length)w.addC('real');while(w.C.length>L.length)w.C.pop();
+ L.forEach((e,j)=>{const x=w.C[j],d=x.d,pa=+e.pa||0,L2=String(e.l||''),nm=v=>{const q=String(v==null?'':v).match(/\d+(?:\.\d+)?/);return q?q[0]:''},a2=String(e.ag||'').trim()?nm(e.ag):((L2.match(/(\d+(?:\.\d+)?)\s*年/)||L2.match(/^\s*(\d+(?:\.\d+)?)\s*[\/／]/)||[])[1]||''),f2=String(e.fl||'').trim()?nm(e.fl):((L2.match(/(\d+)\s*(?:F|f|樓)/)||L2.match(/[\/／]\s*(\d+)/)||[])[1]||''),pk=String(e.pl).match(/B\d/i);
+  x.t=e.t||(j<2?'real':'jp');d.total=String(Math.round(e.p*10)||'');d.area=String(+((+e.a||0)-pa).toFixed(2)||'');d.pa=String(pa||'');d.pp=String(Math.round(e.pp*10)||'');d.fl=f2;d.age=a2;d.land=String(+e.ld>0?+e.ld:'');if(pk)d.pkf=pk[0].toUpperCase();if(pa>0||+e.pp>0)d.pkt=e.mc?'坡道機械車位':'坡道平面車位'});
+ const ps=+c.pk.src,pe=ps>=0?c.ev.slice(0,c.n)[ps]:null,pj=pe?L.indexOf(pe):-1;w.C.forEach((x,j)=>{x.d.pkev=!np&&j===pj;if(j===pj)x.d.dm=c.pk.dm?String(c.pk.dm):''});
+ w.drawC();if(pj>=0&&!np&&w.autoRef)w.autoRef();w.run()}catch(x){console.error(x)}}
+function pushC(){const w=FR[2].contentWindow;if(!w||!w.gen||!w.PR)return;try{
+ const c=C();autoFit(c);const R=calc(c),m=c.me,g=c.use=='購置',tr=R.tier,b=R.b,lc=+c.loc,hg=sm(c.g.slice(0,4))>0,kn=(c.rel||[]).filter(r=>sm((r.i||[]).slice(0,4))>0).length,K1=x=>x>0?String(x/1000):'',s=(id,v)=>{const e=w.$(id);if(e)e.value=v==null?'':v};
+ const pi=c.prod=='C'?(c.cls?1:0):c.prod=='A'?3+c.cls:6+c.cls;s('prod',pi);
+ if(c.prod=='A')s('rate',BS.A[c.cls]);else if(c.prod=='C')s('rate',w.PR[pi].r);
+ s('nm',c.name);if(c.addr)s('addr',w.cleanAddr(c.addr));s('amt',c.amt>0?Math.round(c.amt*10):'');s('yrs',c.yr||30);
+ s('sal',K1(c.i[0]));s('int',K1(c.i[1]));s('dv',K1(c.i[2]));s('oth',K1(c.i[3]));s('tax',c.i[0]>0?String(c.i[4]/1000):'');
+ s('opay',K1(c.e[1]));s('xpay',K1(c.e[2]+c.e[3]));s('lb',String((c.e[4]||17000)/(1+kn)/1000));s('price',g&&m.buy?m.buy:'');
+ if(c.prod=='A'){const sg=b>=[0,80,100,150][tr];
+  s('einc',tr==0?'':tr==1?'80|'+(sg?'借款人年收入達80萬元以上':'借款人與配偶合計年收入達120萬元以上'):tr==2?'100|'+(sg?'借款人年收入達100萬元以上':'借款人與配偶合計年收入達160萬元以上'):'150|'+(sg?'借款人年收入達150萬元以上':'借款人與配偶合計年收入達180萬元以上'));
+  s('eloc',lc==1?(tr>=1?'tph':'tpl'):['','','tx','ot'][lc]);w.$('esav').checked=!!c.dep;w.$('espc').checked=!!c.prof}
+ if(c.prod=='B'){s('dinc',tr==0?'':tr==1?(b>=80?'0.12|借款人年收達80萬以上':'0.12|借款人與配偶年收合計達120萬以上'):(b>=100?'0.17|借款人年收達100萬以上':'0.17|借款人與配偶年收合計達160萬以上'));s('dloc',['','0.17','0.10','0.05'][lc])}
+ if(w.relPush)w.relPush(c);w.gen()}catch(x){console.error(x)}}
+
+const pmsg=s=>{const e=$('#pmsg');if(e){e.textContent=s;clearTimeout(pmsg._t);pmsg._t=setTimeout(()=>{e.textContent=''},4000)}};
+function preBar(){return`<section class="card noexp noprint"><h2>初步評估<small>只試算、不含個資；資料存在本機瀏覽器，全程不需網路</small></h2><div style="max-width:560px">${F('title','案件名稱（存入案件庫時顯示，例：陳代書案件）',0,1)}</div><div class=tb><button class=on data-act=pgo>✔ 評估OK，轉入 Infohubs →</button><button data-act=psave>存入案件庫（新增一筆）</button>${PRE.id&&PRE.lib.some(x=>x.id==PRE.id)?'<button data-act=pupd>更新目前這筆</button>':''}<button data-act=pnew>新評估（清空欄位）</button><button data-act=pexp>匯出案件庫(.json)</button><button data-act=pimp>匯入案件庫</button><input type=file id=pfile accept=".json,application/json" hidden><span class=note id=pmsg></span></div><details id=pdet class=lib ${PRE.open?'open':''}><summary><b>案件庫</b>（<span id=pcnt></span>）</summary><input id=pq placeholder="搜尋案件名稱／地址" value="${esc(PRE.q||'')}" style="margin:6px 0;max-width:320px"><div id=plib style="max-height:340px;overflow:auto"></div></details></section>`}
+function libPaint(){const e=$('#plib');if(!e)return;const q=(PRE.q||'').trim().toLowerCase(),L=PRE.lib.filter(it=>!q||[it.c.title,it.c.no,it.c.addr,it.s].join(' ').toLowerCase().includes(q));$('#pcnt').textContent=PRE.lib.length+' 筆'+(q?'，符合 '+L.length+' 筆':'');e.innerHTML=L.length?L.map(it=>`<div class=it><span><b>#${PRE.lib.indexOf(it)+1}</b> <b>${esc(it.c.title||it.c.no||'（未命名）')}</b> ${it.c.title&&it.c.no?'<small>'+esc(it.c.no)+'</small> ':''}${esc(it.c.addr||'')} <small>${esc(it.at||'')}${PRE.id==it.id?'｜目前編輯中':''}</small><br><small>${esc(it.s||'')}</small></span><button data-act=pload data-i=${it.id}>載入</button><button data-act=pdel data-i=${it.id}>刪除</button></div>`).join(''):'<p class=note>'+(PRE.lib.length?'沒有符合的案件。':'案件庫是空的：評估中或完成後按「存入案件庫」。')+'</p>'}
+function savePre(upd){const c=JSON.parse(JSON.stringify(PRE.cur));c.addr=amask(c.addr);PRE.cur.addr=c.addr;autoFit(c);const ML=maxLoan(c),s=ML?`最高可貸 ${f(ML.L)} 萬${ML.L>0?'（'+f(ML.L*100/ML.pb,2)+' 成）':''}｜估價 ${f(pbase(c)/10,1)} 萬`:'尚缺購價/估價',at=new Date().toLocaleString('zh-TW',{hour12:false}),i=upd?PRE.lib.findIndex(x=>x.id==PRE.id):-1;
+ if(i>=0)PRE.lib[i]={id:PRE.id,at,c,s};else{PRE.id=Date.now();PRE.lib.push({id:PRE.id,at,c,s})}PRE.open=true;save();render();pmsg(i>=0?'已更新這一筆':'已新增到案件庫');if(i<0){const e=$('#plib');if(e)e.scrollTop=e.scrollHeight}}
+const ACT={
+ reladd(){const c=C();if(c.rel.length<3){c.rel.push({r:'保證人',rl:'配偶',n:'',i:[0,0,0,0,0]});relFix(c);save();render()}},
+ reldel(){const c=C();c.rel.pop();relSync(c);relFix(c);save();render()},
+ psave(){savePre(false)},
+ pupd(){savePre(true)},
+ pnew(t){arm(t,'再按一次確認清空',()=>{PRE.cur=E();PRE.id=null;SLV=null;save();render()})},
+ pexp(){const b=new Blob([JSON.stringify({app:'dsb-pre',v:1,lib:PRE.lib},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='初步評估案件庫_'+today().replace(/\//g,'')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);pmsg('已匯出')},
+ pimp(){$('#pfile').click()},
+ pload(t,d){const it=PRE.lib.find(x=>x.id==d.i);if(it){PRE.cur=norm(JSON.parse(JSON.stringify(it.c)));PRE.id=it.id;SLV=null;save();render()}},
+ pdel(t,d){arm(t,'再按一次刪除',()=>{PRE.lib=PRE.lib.filter(x=>x.id!=d.i);if(PRE.id==d.i)PRE.id=null;save();libPaint()})},
+ pgo(t){const go=()=>{const p=JSON.parse(JSON.stringify(PRE.cur)),n=Object.assign(norm(p),{addr:amask(p.addr),no:'',name:'',la:Math.round(p.amt)||0,date:today()});S.cases=[n];S.cur=0;SLV=null;[1,2].forEach(i=>{try{FR[i].contentWindow.clr()}catch(x){}});save();render()},o=S.cases[0];(o.name||o.addr||sm(o.i)>0)?arm(t,'將覆蓋 Infohubs 現有案件，再按一次確認',go):go()}};
+document.addEventListener('input',e=>{if(e.target.id=='pq'){PRE.q=e.target.value;libPaint()}});document.addEventListener('toggle',e=>{if(e.target.id=='pdet'){PRE.open=e.target.open;save()}},true);
+document.addEventListener('change',e=>{if(e.target.id!='pfile')return;const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||j.app!='dsb-pre'||!Array.isArray(j.lib))throw 0;let n=0;j.lib.forEach(it=>{if(it&&it.c&&!PRE.lib.some(x=>x.id==it.id)){PRE.lib.push({id:it.id,at:it.at||'',c:norm(it.c),s:it.s||''});n++}});PRE.lib.sort((a,b)=>a.id-b.id);save();libPaint();pmsg('已匯入 '+n+' 筆（重複的略過）')}catch(x){pmsg('匯入失敗：檔案格式不符')}};r.readAsText(fl);e.target.value=''});
+function verdict(c,R,ML){const L=[],pb=pbase(c),m=c.me;
+ if(!R.ks.length)L.push(['w','佐證資料不足，尚無法判斷估價是否合理']);
+ else if(!(m.u>0))L.push(['w','尚未填入本案估價單價']);
+ else if(R.pos=='高於區間')L.push(['d',`本案單價 ${f(m.u)} 仟/坪高於佐證區間上緣（${R.lo}～${R.hi}），需補加成因素或下修估價`]);
+ else if(R.pos=='低於區間')L.push(['ok',`本案單價 ${f(m.u)} 仟/坪低於佐證區間下緣，估價偏保守，可作為安全邊際`]);
+ else L.push(['ok',`本案單價 ${f(m.u)} 仟/坪落於佐證區間 ${R.lo}～${R.hi} 內，估價合理`]);
+ if(R.buy>0&&R.est>0){const df=R.buy-R.est;L.push(df>0?['w',`購價 ${f(R.buy/10,1)} 萬高於估價 ${f(R.est/10,1)} 萬（+${f(df/R.est*100,1)}%），放款值以估價計，客戶需多備自備款`]:['ok',`購價 ${f(R.buy/10,1)} 萬不高於估價 ${f(R.est/10,1)} 萬，可估到購價`])}
+ if(!ML)L.push(['w','尚缺購價／估價，無法推算最高可貸']);
+ else if(ML.L<=0)L.push(['d','依目前收入與支出，收支比未達標，無可貸金額；可考慮增加保證人／連帶借款人收入、減少他行負債']);
+ else{const bind=(ML.L+1)*100/ML.pb>ML.R.mx?'房價（成數上限）':'收入（收支比）';L.push(['ok',`最高可貸 ${f(ML.L)} 萬（${f(ML.L*100/ML.pb,2)} 成），收支比 ${f(ML.R.r,1)}%，主要受限於${bind}`]);
+  if(c.amt>0){if(c.amt>ML.L)L.push(['d',`預計貸款 ${f(c.amt)} 萬超過最高可貸 ${f(ML.L)} 萬，差 ${f(c.amt-ML.L)} 萬，需增加自備款或補強收入`]);else L.push(['ok',`預計貸款 ${f(c.amt)} 萬在最高可貸 ${f(ML.L)} 萬以內`])}
+  const bp=c.use=='購置'?m.buy/10:0;if(bp>0)L.push(['w',`以最高可貸計，自備款至少約 ${f(bp-ML.L,1)} 萬（購價 ${f(bp,1)} 萬 − ${f(ML.L)} 萬，未含稅費）`])}
+ const bad=L.some(x=>x[0]=='d'),wn=L.some(x=>x[0]=='w'),h=bad?['d','✘ 尚未達標，建議先調整再評估']:wn?['w','△ 可繼續，但有項目需留意']:['ok','✔ 初評通過，可轉入 Infohubs 進入報告'];
+ return`<h2>初評意見</h2><div class="w ${h[0]}"><b>${h[1]}</b></div>`+L.map(([k,s])=>`<div class="w ${k}">${s}</div>`).join('')+'<p class=note>估價分析圖與收支圖在下方；評估OK後按上方「轉入 Infohubs」，資料不必重打。</p>'}
+
+
+render();
+</script></body></html>
